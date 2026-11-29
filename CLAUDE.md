@@ -30,6 +30,9 @@ Token artık yorum okuma/yazma iznine sahip (force-ssl). Oturum ağı googleapis
 ## Abone dönüşümü dersi (2026-11-26)
 8 video, ~4.000 izlenme, gerçek abone 0 (stats'taki 2 abone sahibin kendi hesapları). İzlenme var, dönüşüm yok: izleyici tek videoyu izleyip kayıyor. Sonraki videolarda: (1) tanınan tek bir seri/kimlik (ör. numaralı bölüm, sabit açılış ve kapanış, ekranda "Kodla Görelim" adı), (2) bir önceki videoya ve "yarın 06:00'da şu çıkacak" gibi sonraki videoya açık bağ, (3) bilye/yarış/ya-şöyle-olsa çizgisi (en çok izlenen). Abone isteme/takas yok; sebep izleyiciye bir sonraki videoyu beklemek için gerçek bir neden vermek.
 
+## Fikir filtresi (2026-11-29, sahip geri bildirimi: "saçma sapan fikirli videolar")
+Veri: matematik/algoritma videoları en az izlendi (π 72, çift sarkaç 99, sıralama 505), yarış/fizik gösterisi en çok (plinko 1254, tekerlek 1186, bilye 1145). Bir fikri üretmeden önce sor: "Öğrenci olmayan sıradan biri bunu arkadaşına yollar mı?" Cevap hayırsa üretme. Ölçüt: ilk 2 sn'de anlaşılan, hayal edilmesi eğlenceli bir "ya şöyle olsa / hangisi kazanır" sorusu; sayı bulma, ölçüm, yöntem karşılaştırması tek başına konu olmasın. Hesap videonun arkasında dursun, ekranda gösteri olsun.
+
 ## Görsel okunabilirlik dersi (2026-11-29, Bölüm 11 geri bildirimi)
 Bölüm 11'de (domino hatları) küçük çubuklar 5 satıra sıkıştı, 4 hat neredeyse aynı sürede bitti (yarış berabere gibi) ve alt satırdaki küçük açıklama Shorts arayüzünün altında kaldı. İlk gerçek olumsuz yorum geldi ("çok kötü", ayrıntısız). Kural: nesneler telefonda net görünecek kadar büyük olsun, tek bakışta bir kazanan/şaşırtıcı sonuç olsun (beraberlik yarışı yapma), küçük not metni alt %15'e koyma.
 
