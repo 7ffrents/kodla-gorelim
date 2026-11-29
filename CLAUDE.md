@@ -36,6 +36,13 @@ Veri: matematik/algoritma videoları en az izlendi (π 72, çift sarkaç 99, sı
 ## Görsel okunabilirlik dersi (2026-11-29, Bölüm 11 geri bildirimi)
 Bölüm 11'de (domino hatları) küçük çubuklar 5 satıra sıkıştı, 4 hat neredeyse aynı sürede bitti (yarış berabere gibi) ve alt satırdaki küçük açıklama Shorts arayüzünün altında kaldı. İlk gerçek olumsuz yorum geldi ("çok kötü", ayrıntısız). Kural: nesneler telefonda net görünecek kadar büyük olsun, tek bakışta bir kazanan/şaşırtıcı sonuç olsun (beraberlik yarışı yapma), küçük not metni alt %15'e koyma.
 
+## YENİ YÖN: 3B komedi (2026-11-29, sahip kararı — yukarıdaki fizik/simülasyon konularının YERİNE geçer)
+Sahip: "videolar 3D olacak, fizikle alakalı şeyler yapma, eğlenceli şeyler yap: 'şunu nasıl icat edersin' (ör. sabahtan akşama bilgisayar oynamak istiyorsun ama elektriğin sınırlı), komik konuş." Fizik/algoritma/matematik videosu artık yapma. Biçim: dikey 1080x1920, ~35 sn, 3B render, komik Türkçe TTS, her bölümde 4-5 kısa sahne, sonda "sen olsan ne icat ederdin?" sorusu, seri şeridi "KODLA GÖRELİM · BÖLÜM N", sonraki bölüme bağ (yalnızca gerçekten yapılacaksa söz ver).
+- Motor: `generators/engine3d.py` (moderngl + EGL/Mesa CPU; yumuşak kenarlı `rbox`, gölge haritası, ahşap/duvar/halı/klavye dokusu, bloom+vinyet `post()`, dokulu mesh için `add_mesh/draw_mesh`). `generators/glbload.py` GLB yükler. Örnek üretici: `generators/elektrik_icat.py <çıkış_dizini>` (`--prev` hızlı önizleme, `--still SANİYE dosya.png` tek kare). Tam render ~30 dk (arka planda `nohup`, `tail` ile izle).
+- Model dosyaları sahibin verdiği .glb'ler (Sketchfab): hamster, MacDonald (kedi) ve mouse, içecek dolabı, tişörtlü adam, kutular, daire mobilyaları. Bunlar sohbete yüklenen dosyalardır, depoda YOK: yoksa kullanma, kendi ürettiğin şekillerle devam et. Lisans: CC-BY olanlar (hamster, tişört, daire) için açıklamaya yazar adı konur; kutular CC-BY-NC (ticari kullanım yasak, kanal para kazanırsa kaldır); "Sketchfab Standard" olanlar (kedi, fare, dolap) yeniden dağıtılamaz. Açıklamada kredi satırı olsun (< > kullanma).
+- Müzik: sahibin kendi verdiği `arka_müzik.mp3` (lisansı serbest kaynak dediği) ya da `tools/music.py` ile üretilen özgün müzik. TTS: `tools/tts.py` "dolgun" stil (fahrettin).
+- Günlük görev: yarının publishAt'i için video ZATEN kuyruktaysa aynısını tekrar üretme; yalnız yorum/istatistik bak veya bir sonraki günün videosunu hazırla.
+
 ## Dürüst görsel kuralı
 Bir simülasyonda nesnelerin rengini sonuçtan (ör. düştüğü kutu) türetme: izleyici rengi sebep sanır, video hileli görünür ve sürpriz ölür. Renk sonuçtan bağımsız olsun (rastgele ya da tek renk). Sonuca göre renklendirmek gerekirse videoda yazıyla açıkça belirt. (2026-11-24, plinko dersi)
 
