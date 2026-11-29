@@ -1,0 +1,8 @@
+{
+  "title": "Kodla Görelim #11: 5 domino hattı yarıştı, biri hiç devrilmedi #Shorts",
+  "description": "Kodla Görelim, Bölüm 11. Beş domino hattı, aynı mesafe, tek fark: dominolar arasındaki boşluk (0,3 / 0,5 / 0,8 / 1,05 / 1,2 domino boyu). Hangisi önce biter?\n\nSonuç (yavaş çekimde gösterildi, süreler gerçek zamanlı): 0,3 boy 1,03 sn, 0,5 boy 1,03 sn, 0,8 boy 1,10 sn, 1,05 boy 1,75 sn. 1,2 boylu hat ilk dominodan sonra durdu. Boşluk 0,3'ten 0,8'e çıksa da süre hemen hemen aynı kaldı; daha seyrek hatta yavaşladı. Aynı simülasyonda devrilebilen en geniş boşluk, domino boyunun yaklaşık 1,09 katı çıktı: bir domino boyundan uzağa uzanamıyor.\n\nVarsayımlar (basitleştirme): 2 boyutlu kati cisim fizik modeli (pymunk), domino boyu yaklaşık 4,8 cm ölçeğinde, her hatta aynı itiş ve aynı sürtünme (0,6). Aralık, domino merkezleri arasındaki mesafe. Gerçek dominolarda sonuçlar yüzeye ve itişe göre değişebilir.\n\nSence devrilebilen en geniş boşluk kaç domino boyu? Tahminini yorumlara yaz.\n\nSıradaki: Bölüm 12, yarın sabah 06:00 (Türkiye saati). Her domino bir öncekinden 1,5 kat büyükse ne olur?\nÖnceki bölüm: Bölüm 10, Dünya tüneline hava koydum: https://www.youtube.com/shorts/WNPG5OY-1sI\n\nGörüntü ve müzik Python ile kodla üretilmiştir. Anlatıcı sesi yapay zekâ ses sentezidir (CC0 açık model).\n\nBu video yapay zekâ yardımıyla hazırlanmıştır.",
+  "tags": ["domino", "domino efekti", "simülasyon", "fizik", "python", "kodla", "kodla görelim", "shorts"],
+  "privacyStatus": "public",
+  "containsSyntheticMedia": false,
+  "publishAt": "2026-11-29T03:00:00Z"
+}
