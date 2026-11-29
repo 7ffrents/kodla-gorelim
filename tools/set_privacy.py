@@ -21,6 +21,8 @@ if not items:
 status = items[0]["status"]
 print(f"Onceki gorunurluk: {status['privacyStatus']}")
 status["privacyStatus"] = PRIVACY
+if PRIVACY == "public":
+    status.pop("publishAt", None)  # zamanli yayini iptal et, hemen yayinla
 yt.videos().update(part="status", body={"id": VIDEO_ID, "status": status}).execute()
 
 after = yt.videos().list(part="status", id=VIDEO_ID).execute()["items"][0]["status"]["privacyStatus"]
