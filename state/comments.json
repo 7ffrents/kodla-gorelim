@@ -91,9 +91,18 @@
       "text": "Mavi",
       "publishedAt": "2026-11-27T19:18:14Z",
       "likes": 0,
-      "replies": 0,
-      "replyItems": []
+      "replies": 1,
+      "replyItems": [
+        {
+          "id": "Ugya_SF8xI0E9qcWP7d4AaABAg.AdivJT0Rh6rAdjbwz_X5Ya",
+          "author": "@kodlagorelim",
+          "fromOwner": true,
+          "text": "Mavi tahmini için teşekkürler! Havasız tünelde hepsi aynı anda çıkıyordu. Ama havayı koyduğum Bölüm 10'da mavi (en kısa tünel) gerçekten ortaya ilk varan oldu. Bugün sabah 06:00'da çıkıyor.",
+          "publishedAt": "2026-11-28T01:48:15Z"
+        }
+      ]
     }
   ],
-  "UMIzrMmrAhI": []
+  "UMIzrMmrAhI": [],
+  "WNPG5OY-1sI": []
 }
