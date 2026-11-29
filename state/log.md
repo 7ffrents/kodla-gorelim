@@ -43,3 +43,4 @@
 
 ## 2026-11-29 (akşam)
 - Bölüm 13 'Sabah uyanamıyorsun' (alarm→uzak alarm→sensör→kedi→katapult) yeni şablonla üretildi, 46 sn; queue/2026-11-30-uyanma-icat, publishAt 2026-11-30T03:00Z. Sahibe gösterildi. Sonraki: Bölüm 14 (2026-12-01), Bölüm 12 altına ilk yorum henüz yazılmadı.
+- Bölüm 13 sahibin isteğiyle 18:12'de hemen herkese açıldı. 2026-11-30 03:00Z için Bölüm 14 üretilecek (yeni konu: zincirleme 'nasıl icat edersin', kedi MacDonald gülüş getirdi: tekrar kullanılabilir).
