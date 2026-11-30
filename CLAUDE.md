@@ -47,6 +47,15 @@ Sahip: "videolar 3D olacak, fizikle alakalı şeyler yapma, eğlenceli şeyler y
 - Bölüm 14 (queue/2026-11-30-serinlik-icat, generators/serinlik_icat.py) 2026-11-30 03:00Z için hazırlandı; sonunda 'YARIN 06:00 · BÖLÜM 15' sözü verildi. Günlük görev 2026-12-01 03:00Z için BÖLÜM 15'i üret (queue/2026-12-01-*; serinlik-icat klasörünü tekrar yükleme). Sahibin .glb dosyaları ortamda yoksa kendi ilkel şekillerinle devam et (serinlik_icat.py'deki cat() örnek).
 - Günlük görev: Bölüm 12 (KLw7QUsdues) sahibin isteğiyle 2026-11-29'da HEMEN yayınlandı; 2026-11-30 03:00Z için Bölüm 13'ü sen üret (queue/2026-11-30-*; elektrik-icat klasörü zaten yüklendi, tekrar yükleme). Genel kural: o gün için publishAt'li video ZATEN yüklenmişse aynısını tekrar üretme.
 
+## 3B = OYUN GİBİ GERÇEK 3B (2026-11-30, sahip geri bildirimi: "sadece duvar ve yer değil, her yer 3D, oyun oynar gibi")
+Bölüm 12-14'teki "sahne önünden yandan bakış + zemin + arka duvar" düzeni YETERSİZ bulundu: düz, tiyatro sahnesi gibi. Bölüm 15'ten itibaren zorunlu kurallar:
+- DÜNYA her yönden kurulu olsun: kapalı mekânda 4 duvar + tavan + kapı/pencere + ışık kaynağı + dolu eşyalar (birden fazla oda/koridor olabilir), açık havada gökyüzü + zemin dokusu + uzakta bina/ağaç/dağ + sis. Boş duvar yüzeyi bırakma (tablo, raf, kablo, bitki, poster, lamba, halı, perde vb.).
+- KAMERA oyun kamerası gibi dolaşsın: karakterin arkasından 3. kişi takip (omuz üstü), kameranın nesnenin etrafında dönmesi (orbit), koridordan/odadan geçerek uçuş (fly-through), yukarıdan kuş bakışı, yerden alçak açı. Her cümlede kamera yer/yön değiştirsin ve hareket ederken paralaks olsun; sahneyi sabit yandan çekme.
+- KARAKTER derinlikte hareket etsin (kameraya doğru/uzaklaşan, köşe dönen, kapıdan geçen); sadece x ekseninde profil yürüyüşü yapma. Arkadan/önden/üç-çeyrek görünüm olsun.
+- Perspektif ve derinlik: geniş açı (fov 60-75) yakın çekimler, ön plan nesnesi + arka plan katmanları, gölge ve sis ile derinlik.
+- Kontrol: render etmeden önce `--still` ile en az 4 farklı kamera açısından kare bak (ön, arka, yan, yukarı); yalnız yandan görünüm kalıyorsa yeniden tasarla.
+- Motor zaten keyfi kamera (`Engine.begin(eye, target, fov, bg)`) ve gölge/sis destekliyor; gerekirse `engine3d.py`'e tavan/duvar/oda yardımcıları ve yumuşak kamera yolu (spline/lerp) ekle. Önceki sürekli şablon (zincirleme anlatım, kelime kelime altyazı, etiketler, kırmızı ünlem, kedi) aynen kalsın.
+
 ## Dürüst görsel kuralı
 Bir simülasyonda nesnelerin rengini sonuçtan (ör. düştüğü kutu) türetme: izleyici rengi sebep sanır, video hileli görünür ve sürpriz ölür. Renk sonuçtan bağımsız olsun (rastgele ya da tek renk). Sonuca göre renklendirmek gerekirse videoda yazıyla açıkça belirt. (2026-11-24, plinko dersi)
 
