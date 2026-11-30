@@ -56,6 +56,8 @@ Bölüm 12-14'teki "sahne önünden yandan bakış + zemin + arka duvar" düzeni
 - Kontrol: render etmeden önce `--still` ile en az 4 farklı kamera açısından kare bak (ön, arka, yan, yukarı); yalnız yandan görünüm kalıyorsa yeniden tasarla.
 - Motor zaten keyfi kamera (`Engine.begin(eye, target, fov, bg)`) ve gölge/sis destekliyor; gerekirse `engine3d.py`'e tavan/duvar/oda yardımcıları ve yumuşak kamera yolu (spline/lerp) ekle. Önceki sürekli şablon (zincirleme anlatım, kelime kelime altyazı, etiketler, kırmızı ünlem, kedi) aynen kalsın.
 
+- EK (2026-11-30 23:33, sahip: "sadece biraz yukarıdan değil, sürekli hareket edecek, 2B gibi olmasın"): kamera HİÇBİR karede sabit durmasın; her saniye gerçekten hareket etsin (dolly, orbit, crane, takip, yaklaşıp uzaklaşma) ve hareket sırasında ön/arka plan farklı hızda kaysın (paralaks). Kamera yolu cümle başına sabit anahtar değil, zamana bağlı sürekli bir yol (spline/lerp, ease) olsun. Eksene dik, karşıdan/yandan düz bakış YASAK; her çekim nesnelere 30-60° çapraz bakmalı (üç-çeyrek açı), duvarlar ve eşyalar köşeli perspektifle görünmeli. "Biraz yukarıdan bakan düz sahne" 2B gibi görünür, kabul edilmez. Kontrol: `--still` ile aynı sahnenin t ve t+0.5 sn karelerini al, kamera konumu/yönü belirgin değişmiyorsa yeniden tasarla.
+
 ## Dürüst görsel kuralı
 Bir simülasyonda nesnelerin rengini sonuçtan (ör. düştüğü kutu) türetme: izleyici rengi sebep sanır, video hileli görünür ve sürpriz ölür. Renk sonuçtan bağımsız olsun (rastgele ya da tek renk). Sonuca göre renklendirmek gerekirse videoda yazıyla açıkça belirt. (2026-11-24, plinko dersi)
 

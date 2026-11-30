@@ -54,3 +54,4 @@
 
 ## 2026-11-30 (akşam, sahip oturumu)
 - Sahip: 3B 'düz sahne' değil, oyun gibi her yerin 3B olduğu dünya olsun (duvar/zemin dışında tüm mekân, serbest kamera). CLAUDE.md'ye '3B = OYUN GİBİ GERÇEK 3B' kuralları eklendi; Bölüm 15 (2026-12-01 03:00Z) bu kurallarla yapılacak, Bölüm 14'te söz verilen 'yarın 06:00 Bölüm 15' tutulacak.
+- 2026-11-30 23:33: Sahip ek geri bildirim: kamera sürekli hareket etsin, 'biraz yukarıdan düz' 2B gibi olmasın. CLAUDE.md'ye sürekli kamera yolu + çapraz açı + paralaks kuralı eklendi (Bölüm 15 için zorunlu).
