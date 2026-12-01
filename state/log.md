@@ -70,3 +70,5 @@
 - Sahip isteğiyle kısa sinek videosu üretildi (24 sn); sahip: 'mantığın iyi değil ve modeller çok kötü'. Yüklenmedi. Beğeni oranı ~%0,5 (1.100 izlenmeye 5-10). CLAUDE.md'ye ders eklendi.
 
 - 2026-12-01 21:00: Sahip geri bildirimi: modeller berbat. İskeletli insan (Mixamo Michelle, GitHub'dan) motora entegre edildi: gerçek skinning + IK + samba animasyonu çalışıyor (generators/rigchar.py). Sahip yeni video fikri vereceğini söyledi; bekleniyor. Sinek videosu yayınlanmayacak.
+
+- 2026-12-01 21:30: Sahip 'erkek bul' dedi. CC0 iskeletli erkek taban modeli (BoQsc Male Base Mesh) + bere/yüz ile Man sınıfı yapıldı (man3d.py). Kadın model (Michelle) doku V hatası düzeltildi. Video fikri bekleniyor; hiçbir şey yüklenmedi.

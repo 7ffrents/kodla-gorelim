@@ -50,7 +50,7 @@ def slerp(q0, q1, t):
 
 
 class RigChar:
-    def __init__(self, path, scale=None, height=None):
+    def __init__(self, path, scale=None, height=None, flipv=True, mesh_pick=None, fix=None):
         g = pygltflib.GLTF2().load(path); self.g = g
         self.blob = g.binary_blob()
         self.names = [n.name or f"n{i}" for i, n in enumerate(g.nodes)]
@@ -77,13 +77,18 @@ class RigChar:
         sk = g.skins[0]; self.joints = list(sk.joints)
         self.ibm = self._acc(sk.inverseBindMatrices).reshape(-1, 4, 4).transpose(0, 2, 1)
         # mesh
-        mesh_node = next(i for i, n in enumerate(g.nodes) if n.mesh is not None and n.skin is not None)
+        cands = [i for i, n in enumerate(g.nodes) if n.mesh is not None and n.skin is not None]
+        cands.sort(key=lambda i: -g.accessors[g.meshes[g.nodes[i].mesh].primitives[0].attributes.POSITION].count)
+        mesh_node = cands[mesh_pick or 0]
         prim = g.meshes[g.nodes[mesh_node].mesh].primitives[0]
+        self.skin_idx = g.nodes[mesh_node].skin
+        sk = g.skins[self.skin_idx]; self.joints = list(sk.joints)
+        self.ibm = self._acc(sk.inverseBindMatrices).reshape(-1, 4, 4).transpose(0, 2, 1)
         A = prim.attributes
         self.v0 = self._acc(A.POSITION).astype(np.float64)
         self.n0 = self._acc(A.NORMAL).astype(np.float64)
         self.uv = self._acc(A.TEXCOORD_0).astype("f4") if A.TEXCOORD_0 is not None else np.zeros((len(self.v0), 2), "f4")
-        self.uv[:, 1] = 1.0 - self.uv[:, 1]   # motor (trimesh sirasi): V alttan baslar
+        if flipv: self.uv[:, 1] = 1.0 - self.uv[:, 1]   # motor (trimesh sirasi): V alttan baslar
         self.jidx = self._acc(A.JOINTS_0).astype(int)
         w = self._acc(A.WEIGHTS_0).astype(np.float64)
         if g.accessors[A.WEIGHTS_0].componentType != 5126:
@@ -109,10 +114,14 @@ class RigChar:
                 s = a.samplers[c.sampler]
                 ch[(c.target.node, c.target.path)] = (self._acc(s.input).reshape(-1), self._acc(s.output))
             self.anims[a.name] = ch
+        self.F = np.eye(3) if fix is None else np.asarray(fix, float)   # model -> karakter (+z on, +y yukari)
+        self.groups = None
         self.reset()
         # olcek: dunya birimine (metre) cevir, ayaklar y=0
         self.update()
+        self._rest_g = [self.grot(i) for i in range(len(self.parent))]
         vs = self.skin_raw()[0]
+        vs = vs @ self.F.T
         lo, hi = vs.min(0), vs.max(0)
         self.k = (height / (hi[1] - lo[1])) if height else (scale or 1.0)
         self.foot_y = lo[1]
@@ -232,18 +241,62 @@ class RigChar:
     def skin(self, root=None):
         """Doner: genisletilmis (yuz bazli) v,n,uv (float32), model-uzayi -> metre, ayaklar y=0 (root M ile ayrica konumlanir)."""
         v, n = self.skin_raw()
-        v = (v - np.array([0, self.foot_y, 0])) * self.k
+        v = ((v - np.array([0, self.foot_y, 0])) * self.k) @ self.F.T
+        n = n @ self.F.T
         f = self.faces
         return v[f].astype("f4"), n[f].astype("f4"), self.uv[f]
+
+    def set_groups(self, jgroup, ngroups, default=0):
+        """jgroup: kemik adi -> grup no. Yuzleri baskin kemik grubuna gore ayirir (renk icin)."""
+        jn = [self.names[j] for j in self.joints]
+        gj = np.array([jgroup.get(n, default) for n in jn])
+        dom = self.jidx[np.arange(len(self.v0)), np.argmax(self.w, axis=1)]
+        vg = gj[dom]
+        fv = vg[self.faces.reshape(-1, 3)]
+        fg = np.array([np.bincount(r, minlength=ngroups).argmax() for r in fv])
+        self.fgroup = fg; self.ngroups = ngroups; self.groups = True
+
+    def skin_parts(self):
+        v, n, uv = self.skin()
+        v3 = v.reshape(-1, 3, 3); n3 = n.reshape(-1, 3, 3); u3 = uv.reshape(-1, 3, 2)
+        out = []
+        for g in range(self.ngroups):
+            m = self.fgroup == g
+            out.append((v3[m].reshape(-1, 3), n3[m].reshape(-1, 3), u3[m].reshape(-1, 2)))
+        return out
+
+    def parts_for_engine(self, colors):
+        ps = []
+        for (v, n, uv), c in zip(self.skin_parts(), colors):
+            ps.append(dict(v=v, n=n, uv=uv, tex=None, col=np.array(c, float), name="g"))
+        return ps
 
     def part(self):
         v, n, uv = self.skin()
         return dict(v=v, n=n, uv=uv, tex=self.tex, col=self.col, name="rig")
 
     def wpos(self, name):
-        """Kemik konumu: metre, ayaklar y=0 (model uzayi)."""
-        return (self.pos(name) - np.array([0, self.foot_y, 0])) * self.k
+        """Kemik konumu: metre, ayaklar y=0 (karakter uzayi: +z on)."""
+        return self.F @ ((self.pos(name) - np.array([0, self.foot_y, 0])) * self.k)
 
     def to_model(self, p):
-        """Dunya (metre) -> kemik (model) birimi."""
-        return np.asarray(p, float) / self.k + np.array([0, self.foot_y, 0])
+        """Karakter uzayi (metre) -> kemik (model) birimi."""
+        return (self.F.T @ np.asarray(p, float)) / self.k + np.array([0, self.foot_y, 0])
+
+    def from_model(self, p):
+        return self.F @ ((np.asarray(p, float) - np.array([0, self.foot_y, 0])) * self.k)
+
+    def rot_char(self, name, R):
+        """Kemigi karakter uzayinda R kadar dondur."""
+        self.rotate_world(name, self.F.T @ R @ self.F)
+
+    def move_char(self, name, dp):
+        """Kemigi karakter uzayinda dp (metre) kadar kaydir."""
+        p = self.pos(name) + (self.F.T @ np.asarray(dp, float)) / self.k
+        self.set_world_pos(name, p)
+
+    def head_frame(self, name):
+        """Kemik konumu (karakter uzayi) + kemigin ilk poza gore donusu (karakter uzayi 3x3)."""
+        i = self.idx[name]
+        Rn = self.grot(i); R0 = self._rest_g[i]
+        return self.wpos(name), self.F @ (Rn @ R0.T) @ self.F.T
