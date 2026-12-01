@@ -65,3 +65,6 @@
 
 ## 2026-12-01 (öğleden sonra, sahip oturumu)
 - Sahip 'yap bi video' demişti; tam 3B ev + sürekli kamera ile 'Kanepeden kalkmadan kapıyı nasıl açarsın?' yapıldı (42 sn, kedi/kurye/sopa/ip/sensör). Sahip beğendi ('yt ye'). Günlük görev aynı gün Bölüm 15'i (kahve) çıkardığı için bu 'BONUS BÖLÜM' olarak etiketlendi, hemen herkese açık (publishAt yok). 'Yarın 06:00 Bölüm 16' sözü ekranda ve açıklamada duruyor, kahve videosundaki söz ile uyumlu. Bölüm 16 yarın yapılmalı.
+
+## 2026-12-01 (akşam)
+- Sahip isteğiyle kısa sinek videosu üretildi (24 sn); sahip: 'mantığın iyi değil ve modeller çok kötü'. Yüklenmedi. Beğeni oranı ~%0,5 (1.100 izlenmeye 5-10). CLAUDE.md'ye ders eklendi.
