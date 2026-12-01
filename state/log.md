@@ -68,3 +68,5 @@
 
 ## 2026-12-01 (akşam)
 - Sahip isteğiyle kısa sinek videosu üretildi (24 sn); sahip: 'mantığın iyi değil ve modeller çok kötü'. Yüklenmedi. Beğeni oranı ~%0,5 (1.100 izlenmeye 5-10). CLAUDE.md'ye ders eklendi.
+
+- 2026-12-01 21:00: Sahip geri bildirimi: modeller berbat. İskeletli insan (Mixamo Michelle, GitHub'dan) motora entegre edildi: gerçek skinning + IK + samba animasyonu çalışıyor (generators/rigchar.py). Sahip yeni video fikri vereceğini söyledi; bekleniyor. Sinek videosu yayınlanmayacak.

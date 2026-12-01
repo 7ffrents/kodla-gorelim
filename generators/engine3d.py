@@ -217,7 +217,7 @@ class Engine:
 
     def add_mesh(self, key, parts, M0):
         """parts: glbload.load_parts ciktisi; M0: normallestirme matrisi (4x4)."""
-        out = []
+        out = []; vbos = []
         M0 = np.asarray(M0, float)
         for p in parts:
             v = (M0[:3, :3] @ p["v"].T).T + M0[:3, 3]
@@ -233,7 +233,14 @@ class Engine:
                 tex = self.ctx.texture(im.size, 4, im.tobytes()); tex.build_mipmaps(); tex.anisotropy = 4.0
                 tex.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
             out.append((vao, vaos, tex, p["col"]))
+            vbos.append(vbo)
         self.meshes[key] = out
+        self.mesh_vbos = getattr(self, 'mesh_vbos', {}); self.mesh_vbos[key] = vbos
+
+    def update_mesh(self, key, i, v, n, uv):
+        """Dinamik (skinned) mesh: i. parcanin tepe verisini yeniden yaz (ayni tepe sayisi)."""
+        data = np.concatenate([v, n, uv], axis=1).astype('f4')
+        self.mesh_vbos[key][i].write(data.tobytes())
 
     def draw_mesh(self, key, M, tint=(1, 1, 1), spec=0.12, cast=True, skip_alpha=True):
         M = np.asarray(M, float)
