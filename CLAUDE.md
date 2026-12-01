@@ -88,3 +88,5 @@ Video 1 sonradan `privacy` iş akışıyla (tools/set_privacy.py, videos.update)
 - Secret'ları (`YT_*`) asla yazdırma, commit etme veya sohbete yazma.
 - Günde en fazla 3 video yükle, yüklemeler arasında en az 3 saat bırak (iki video asla aynı dakikada çıkmasın). Sahip sıklığı bana bıraktı; kalite sayıdan önemli.
 - Kullanıcıya soru sorma. Karar ver, `state/log.md`'ye yaz. Geri alınamaz ve belirsiz bir durum çıkarsa dur ve sonucu raporla.
+
+- Bonus bölüm (2026-12-01 14:00 TR, sahip isteğiyle): 'Kanepeden kalkmadan kapıyı nasıl açarsın?' (generators/kapi_icat.py, queue/2026-12-01-kapi-icat) hemen yayınlandı; ekranda 'BONUS BÖLÜM' yazar, numara almaz. Bölüm 15 = kahve (06:00'da çıktı). Günlük görev 2026-12-02 03:00Z için BÖLÜM 16'yı üret (söz verildi). Kapı/ev motoru (kapi_icat.py: tam 3B ev, Hermite kamera) tekrar kullanılabilir.
