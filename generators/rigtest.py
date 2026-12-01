@@ -6,7 +6,7 @@ from engine3d import Engine, T, S, Rx, Ry, Rz, post
 from rigchar import RigChar, axis_angle
 
 rc = RigChar("/tmp/rig/Michelle.glb", height=1.75)
-eng = Engine(540, 960)
+eng = Engine(1080, 1920)
 eng.add_mesh("mich", [rc.part()], np.eye(4))
 JN = lambda s: "mixamorig:" + s
 
@@ -44,8 +44,8 @@ def shot(name, M, eye, tgt, fov=50):
 # 1) oturan, sag el ileri uzanmis
 pose_sit(rc, hand_target=np.array([-0.25, 1.15, 0.75])); push(rc, "mich")
 M = T(0, 0.0, 0.05)
-shot("/tmp/rig/r1.png", M, (1.9, 1.3, 2.3), (0, 0.8, 0.1), 55)
-shot("/tmp/rig/r2.png", M, (-1.6, 1.1, 2.0), (0, 0.8, 0.2), 55)
+shot("/tmp/rig/r1.png", M, (1.3, 1.3, 2.4), (0, 0.9, 0.1), 45)
+shot("/tmp/rig/r2.png", M, (0.0, 1.35, 1.7), (0, 1.05, 0.1), 40)
 # 2) samba
 rc.pose_anim("SambaDance", 0.6); push(rc, "mich")
 shot("/tmp/rig/r3.png", T(0, 0, 0.8), (2.4, 1.6, 4.0), (0, 0.9, 0.8))

@@ -83,6 +83,7 @@ class RigChar:
         self.v0 = self._acc(A.POSITION).astype(np.float64)
         self.n0 = self._acc(A.NORMAL).astype(np.float64)
         self.uv = self._acc(A.TEXCOORD_0).astype("f4") if A.TEXCOORD_0 is not None else np.zeros((len(self.v0), 2), "f4")
+        self.uv[:, 1] = 1.0 - self.uv[:, 1]   # motor (trimesh sirasi): V alttan baslar
         self.jidx = self._acc(A.JOINTS_0).astype(int)
         w = self._acc(A.WEIGHTS_0).astype(np.float64)
         if g.accessors[A.WEIGHTS_0].componentType != 5126:
