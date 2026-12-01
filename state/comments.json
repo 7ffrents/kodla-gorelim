@@ -1,108 +1,12 @@
 {
-  "LDcOcokGKYQ": [
-    {
-      "id": "UgzVQVQd0Tx0LoEtWoB4AaABAg",
-      "author": "@Frdji",
-      "fromOwner": false,
-      "text": "Kodçu Adam.. Bize Pythonu Öğretsene!",
-      "publishedAt": "2026-11-22T15:03:34Z",
-      "likes": 0,
-      "replies": 1,
-      "replyItems": [
-        {
-          "id": "UgzVQVQd0Tx0LoEtWoB4AaABAg.AdWaBl6-5pSAdZDeW9-l9p",
-          "author": "@kodlagorelim",
-          "fromOwner": true,
-          "text": "Öğretiyoruz! 13 satır Python ile fizik simülasyonu yaptım, kod ekranda satır satır yazılıyor: https://youtube.com/shorts/wyR-ktE19AA (kodun tamamı videonun ilk yorumunda).",
-          "publishedAt": "2026-11-23T15:35:38Z"
-        }
-      ]
-    },
-    {
-      "id": "UgxlQ5aeY0DYsy5ZuXN4AaABAg",
-      "author": "@Frdji",
-      "fromOwner": false,
-      "text": "Bir Efsanein Doğuşu...",
-      "publishedAt": "2026-11-21T23:09:52Z",
-      "likes": 0,
-      "replies": 0,
-      "replyItems": []
-    }
-  ],
+  "LDcOcokGKYQ": [],
   "esJPS4045OU": [],
   "_BoG4DyUln0": [],
   "yRkDvZa0U9c": [],
-  "wyR-ktE19AA": [
-    {
-      "id": "UgwgZB0SQY-pP7fRljp4AaABAg",
-      "author": "@kodlagorelim",
-      "fromOwner": true,
-      "text": "Kodun tamamı (Python + numpy):\n\nimport numpy as np\nn = 300\nx = np.random.rand(n) * 10\ny = np.random.rand(n) * 4 + 4\nvx = np.random.randn(n) * 3\nvy = np.zeros(n)\nfor adim in range(1800):\n    vy -= 9.8 / 60\n    x += vx / 60\n    y += vy / 60\n    vy[y < 0] *= -0.9\n    y[y < 0] = 0\n    vx[(x < 0) | (x > 10)] *= -1\n\nTopları çizmek için matplotlib kullanabilirsin. İstersen bir sonraki videoda toplar birb",
-      "publishedAt": "2026-11-23T15:34:31Z",
-      "likes": 0,
-      "replies": 0,
-      "replyItems": []
-    }
-  ],
-  "M_h2OestUr4": [
-    {
-      "id": "UgyWetstKO8FdAJa4pF4AaABAg",
-      "author": "@kodlagorelim",
-      "fromOwner": true,
-      "text": "Küçük not: Toplar tamamen rastgele düşüyor, fizik gerçek. Ama topların renklerini simülasyon bittikten sonra, düştükleri kutuya göre ben verdim; yani renk topun nereye gideceğini belirlemiyor, sadece sonucu gökkuşağı gibi gösteriyor. İlk bakışta \"mavi top hep mavi kutuya gidiyor\" gibi görünmesi bu yüzden. Bir dahaki videoda renkleri rastgele vereceğim.",
-      "publishedAt": "2026-11-24T05:25:17Z",
-      "likes": 0,
-      "replies": 0,
-      "replyItems": []
-    }
-  ],
-  "88fsBDu5NzE": [
-    {
-      "id": "UgxMOVx5B0X3T9vyYJp4AaABAg",
-      "author": "@kodlagorelim",
-      "fromOwner": true,
-      "text": "Videoda sorduğum sorunun cevabı: kayan kutu kazanırdı. Kutu dönmediği için enerjisinin tamamı ilerlemeye gider, yani hepsinden önce iner (aynı yokuşta yaklaşık 4,2 sn, ağır göbekli tekerlek 5,0 sn). Tekerlekte ise enerjinin bir kısmı dönmeye harcanır. Tahmin yazan herkese teşekkürler!",
-      "publishedAt": "2026-11-26T01:46:57Z",
-      "likes": 0,
-      "replies": 2,
-      "replyItems": [
-        {
-          "id": "UgxMOVx5B0X3T9vyYJp4AaABAg.AdeTCgO2kQ8AdeTre_LQLG",
-          "author": "@kodlagorelim",
-          "fromOwner": true,
-          "text": "Düzeltme: yukarıda kutunun süresini yanlış yazmışım. Doğrusu yaklaşık 4,7 sn (ağır göbekli tekerlek 5,0 sn). Kutu yine hepsinden önce iniyor, sadece fark küçük. Sayı hatası benden.",
-          "publishedAt": "2026-11-26T01:52:41Z"
-        },
-        {
-          "id": "UgxMOVx5B0X3T9vyYJp4AaABAg.AdeTCgO2kQ8Adeq1AVSi-I",
-          "author": "@Frdji",
-          "fromOwner": false,
-          "text": "@kodlagorelim  zaten hep hata oluyor....",
-          "publishedAt": "2026-11-26T05:15:05Z"
-        }
-      ]
-    }
-  ],
-  "Fi0f9pmd3Vw": [
-    {
-      "id": "Ugya_SF8xI0E9qcWP7d4AaABAg",
-      "author": "@FamilHabibov",
-      "fromOwner": false,
-      "text": "Mavi",
-      "publishedAt": "2026-11-27T19:18:14Z",
-      "likes": 0,
-      "replies": 1,
-      "replyItems": [
-        {
-          "id": "Ugya_SF8xI0E9qcWP7d4AaABAg.AdivJT0Rh6rAdjbwz_X5Ya",
-          "author": "@kodlagorelim",
-          "fromOwner": true,
-          "text": "Mavi tahmini için teşekkürler! Havasız tünelde hepsi aynı anda çıkıyordu. Ama havayı koyduğum Bölüm 10'da mavi (en kısa tünel) gerçekten ortaya ilk varan oldu. Bugün sabah 06:00'da çıkıyor.",
-          "publishedAt": "2026-11-28T01:48:15Z"
-        }
-      ]
-    }
-  ],
+  "wyR-ktE19AA": [],
+  "M_h2OestUr4": [],
+  "88fsBDu5NzE": [],
+  "Fi0f9pmd3Vw": [],
   "UMIzrMmrAhI": [],
   "WNPG5OY-1sI": [
     {
@@ -116,26 +20,7 @@
       "replyItems": []
     }
   ],
-  "Zz81d5Fh-oU": [
-    {
-      "id": "Ugxpe8HHHNtwY57mr6l4AaABAg",
-      "author": "@KralBMW-baba",
-      "fromOwner": false,
-      "text": "1,53",
-      "publishedAt": "2026-11-29T08:15:50Z",
-      "likes": 0,
-      "replies": 1,
-      "replyItems": [
-        {
-          "id": "Ugxpe8HHHNtwY57mr6l4AaABAg.Admt5dkkvENAdmtLCl6o-k",
-          "author": "@kodlagorelim",
-          "fromOwner": true,
-          "text": "Tahmin için sağ ol! 1,53 biraz fazla: 1,2 boy bile ilk dominoda durdu. Bu modelde (2B, aynı itiş ve sürtünme) devrilebilen en geniş boşluk yaklaşık 1,09 boy çıktı, yani 1,05 ile 1,2 arası. Gerçek dominolarda itişe göre değişir. Yarınki bölümde dominolar büyüyünce bakalım ne olacak.",
-          "publishedAt": "2026-11-29T08:17:58Z"
-        }
-      ]
-    }
-  ],
+  "Zz81d5Fh-oU": [],
   "KLw7QUsdues": [
     {
       "id": "UgzArKf0lp_Vl_9z1mx4AaABAg",
@@ -144,9 +29,21 @@
       "text": "NÜKLEER PİL İLE 50 YIL ENERJİ",
       "publishedAt": "2026-11-29T14:20:29Z",
       "likes": 0,
-      "replies": 0,
+      "replies": 1,
       "replyItems": []
     }
   ],
-  "zXDMbMBaFhE": []
+  "zXDMbMBaFhE": [],
+  "EU-JBh9aVes": [
+    {
+      "id": "UgwdBzfVzgle4quJqYl4AaABAg",
+      "author": "@esinmisimmmm",
+      "fromOwner": false,
+      "text": "Diş sonra vantilatör",
+      "publishedAt": "2026-11-30T10:36:30Z",
+      "likes": 1,
+      "replies": 0,
+      "replyItems": []
+    }
+  ]
 }
