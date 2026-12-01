@@ -29,7 +29,8 @@ class Man:
         self.rc = RigChar(path or fetch_man(), height=height, fix=F)
         rc = self.rc
         # renk: dinlenme pozundaki konuma gore yapay doku (keskin, ucgen boyundan bagimsiz sinirlar)
-        yy = (rc.v0[:, 1] - rc.foot_y) * rc.k; zz = np.abs(rc.v0[:, 2]) * rc.k
+        nf = 1.78 / height
+        yy = (rc.v0[:, 1] - rc.foot_y) * rc.k * nf; zz = np.abs(rc.v0[:, 2]) * rc.k * nf
         rc.uv = np.stack([zz / 0.6, yy / 1.8], axis=1).astype("f4")
         H = 512
         px = np.arange(H)[None, :] / (H - 1) * 0.6          # |z| (m)
@@ -78,6 +79,31 @@ class Man:
         sd = 1 if sg == "L" else -1
         rc.ik2("upper_arm." + sg, "forearm." + sg, "hand." + sg, rc.to_model(target), pole=pole or (sd * 0.6, -1.0, -0.2))
 
+
+    def walk(self, ph, amp=0.5, bounce=0.035):
+        """Yuruyus dongusu (ph: radyan faz). Kol-bacak dunya uzayinda."""
+        rc = self.rc; self.stand()
+        rc.move_char("spine", np.array([0.0, -bounce * abs(math.cos(ph)), 0.0]))
+        for sg, off in (("L", 0.0), ("R", math.pi)):
+            p = ph + off
+            th = -amp * math.sin(p)
+            sh = 0.12 + 0.95 * max(0.0, math.cos(p))
+            rc.rot_char("thigh." + sg, axis_angle([1, 0, 0], th))
+            rc.rot_char("shin." + sg, axis_angle([1, 0, 0], sh))
+            rc.rot_char("foot." + sg, axis_angle([1, 0, 0], -(th + sh) * 0.85))
+        for sg, sd, off in (("L", 1, math.pi), ("R", -1, 0.0)):
+            p = ph + off
+            base = rc.wpos("upper_arm." + sg)
+            self.reach(sg, base + np.array([sd * 0.05, -0.56, 0.30 * math.sin(p)]), pole=(sd * 0.6, -1.0, -0.4))
+
+    def pose_arms(self, left=None, right=None):
+        """Kol hedefleri (karakter uzayi, ust kol eklemine gore ofset) ile: ornek left=(0.3,-0.2,0.5)."""
+        rc = self.rc
+        for sg, tgt in (("L", left), ("R", right)):
+            if tgt is None: continue
+            base = rc.wpos("upper_arm." + sg)
+            self.reach(sg, base + np.asarray(tgt, float))
+
     def look(self, yaw=0.0, pitch=0.0):
         self.rc.rot_char("spine.004", axis_angle([0, 1, 0], yaw * 0.5) @ axis_angle([1, 0, 0], pitch * 0.5))
         self.rc.rot_char("spine.005", axis_angle([0, 1, 0], yaw * 0.5) @ axis_angle([1, 0, 0], pitch * 0.5))
@@ -112,8 +138,8 @@ class Man:
         w = 0.04 + 0.025 * abs(expr); hgt = 0.006 + 0.032 * max(0.0, expr)
         items.append(("rbox", M((0, 0.030 - 0.01 * max(0, expr), 0.088), w, hgt, 0.014), "#5a1020" if expr > 0.15 else "#8a3b3b", 0.0))
         # bere (karakterin kimligi)
-        items.append(("sphere", M((0.0, 0.20, -0.005), 0.125, 0.045, 0.125), "#2b2118", 0.0))
-        items.append(("sphere", M((0.0, 0.235, -0.005), 0.012, 0.016, 0.012), "#2b2118", 0.0))
+        items.append(("sphere", M((0.0, 0.185, -0.012), 0.27, 0.10, 0.27), "#2b2118", 0.0))
+        items.append(("sphere", M((0.0, 0.235, -0.012), 0.025, 0.035, 0.025), "#2b2118", 0.0))
         return items
 
     def draw(self, M, expr=0.0, eyes=1.0, look=(0, 0), cast=True):

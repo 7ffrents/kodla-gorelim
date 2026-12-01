@@ -155,6 +155,18 @@ void main(){
     vec2 g = fract(vO.xz*vec2(14.0,5.0)+0.5);
     float k = smoothstep(0.0,0.12,g.x)*smoothstep(0.0,0.12,1.0-g.x)*smoothstep(0.0,0.15,g.y)*smoothstep(0.0,0.15,1.0-g.y);
     base = color*(0.55+0.5*k);
+  } else if(mat==5){ // tugla duvar (dunya uzayi)
+    float uu = (abs(n.x)>0.5) ? vW.z : vW.x; float vv = vW.y;
+    float row = floor(vv/0.22); float offb = mod(row,2.0)*0.5;
+    vec2 g = vec2(fract(uu/0.55+offb), fract(vv/0.22));
+    float mortar = (g.x<0.045||g.y<0.10)?1.0:0.0;
+    float tone = hash(vec2(floor(uu/0.55+offb), row));
+    base = mix(color*(0.78+0.38*tone), vec3(0.62,0.58,0.52), mortar);
+  } else if(mat==7){ // cimen
+    base = color*(0.82+0.3*vnoise(vW.xz*1.6))*(0.9+0.2*vnoise(vW.xz*0.25));
+  } else if(mat==8){ // kiremit (nesne uzayi z boyunca seritler)
+    float r = fract(vO.z*15.0);
+    base = color*(0.78+0.28*smoothstep(0.0,0.18,r)*smoothstep(0.0,0.1,1.0-r))*(0.92+0.1*vnoise(vW.xz*6.0));
   }
   float sh = mix(1.0, shadow(n), shadowOn);
   float k = max(dot(n, normalize(key)),0.0)*sh;
