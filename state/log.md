@@ -80,3 +80,8 @@
 - Dersler: yarı saydam (alpha) nesneleri sahnenin EN SONUNDA çiz (ortada çizilirse sonraki mesh'ler görünmez olur). Kamerada büyük yaw dönüşü yerine grup (g=0.5) ile sert kesim kullan. Dikey kadrajda kamera özneden ~4-5 birim ve fov 45-60 olmalı; tüm kare 28 dk sürdü.
 - Kalan kusurlar: karakter hâlâ sade/basit (iskeletli ama düşük detay), kedi insana göre büyük. Sahip geri bildirimi gelirse karakter yüzü/vücut oranı iyileştirilecek.
 - SONRAKI TUR (2026-12-03 03:00Z için Bölüm 17): yeni "nasıl icat edersin" sorunu, zincir mantığı net, Man karakteri; Bölüm 16 altına ilk yorum (yayınlanınca).
+
+## 2026-12-02 (öğle, sahip oturumu)
+- Sahip: Bölüm 16'daki (isik-icat, izitUTzBZpQ) insan modelinin renkleri bozuk. Sebep: günlük görev Man'i height=2.0 ile, doku ölçek düzeltmesi (nf = 1.78/height) commit edilmeden önceki man3d.py ile render etmişti. Düzeltme main'de; aynı video yeniden render edildi (queue/2026-12-02-isik-duzeltilmis, publishAt yok, hemen herkese açık), eski video private yapılıyor. Sahip onayladı ('düzeltip yeniden yükle').
+- Ders: man3d.py gibi paylaşılan modül değişikliklerini üretici dosyalardan önce commit/push et; Man'i farklı boyda kullanan videoda renkleri still ile doğrula.
+- Bonus 'Evini ücretsiz dizayn edeyim mi?' (generators/dizayn_icat.py, 65 sn) hazır ama sahip onayı bekliyor, yüklenmedi.
