@@ -185,8 +185,16 @@
       "text": "Ben olsam gezen     \nrobot icat ederim",
       "publishedAt": "2026-12-01T05:30:07Z",
       "likes": 0,
-      "replies": 0,
-      "replyItems": []
+      "replies": 1,
+      "replyItems": [
+        {
+          "id": "UgxI56J0nD_us055STh4AaABAg.Adrjic3HgiIAdtulYC0VSQ",
+          "author": "@kodlagorelim",
+          "fromOwner": true,
+          "text": "Gezen robot fikri güzel! Ama bizim videodaki zincir gibi olur: robot gezerken ilk iş kediyi ve kahveyi devirir 😄 Robotun ilk görevi ne olurdu?",
+          "publishedAt": "2026-12-02T01:45:07Z"
+        }
+      ]
     }
   ],
   "T42dzhuuWDs": [
@@ -196,6 +204,20 @@
       "fromOwner": false,
       "text": "Kedinin İçinden Garfield \n çıktı ya tabii",
       "publishedAt": "2026-12-01T14:43:27Z",
+      "likes": 0,
+      "replies": 0,
+      "replyItems": []
+    }
+  ],
+  "izitUTzBZpQ": [],
+  "axVCdTjhFOw": [],
+  "qL3LFNnbe5E": [
+    {
+      "id": "UgyPZLHU2uVWg4PtPvl4AaABAg",
+      "author": "@kodlagorelim",
+      "fromOwner": true,
+      "text": "Küçük not: videonun sonundaki \"Bölüm 16\" yazısı eskidi. Bölüm 16 bugün sabah çıkan ışık videosuydu, yarın 06:00'da Bölüm 17 geliyor. Bu bonus bölüm numara almıyor. Sen olsan evini nasıl yaptırırdın?",
+      "publishedAt": "2026-12-02T13:20:55Z",
       "likes": 0,
       "replies": 0,
       "replyItems": []
