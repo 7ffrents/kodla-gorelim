@@ -105,3 +105,5 @@ Video 1 sonradan `privacy` iş akışıyla (tools/set_privacy.py, videos.update)
   - Bunlar 2026-12-05'te erişilebilir bulundu (curl 200). Erkek karakter yine man3d.Man (CC0). Kedi/daire/at: sahibin yüklediği .glb'ler ortamda yoksa yukarıdakilerle değiştir.
   - Doku/renk bozulursa still ile kontrol et (man3d'de nf=1.78/height dersi). Önce render öncesi `--stills` ile modelin tanınır göründüğünü doğrula.
 - Yatay üretim: dikey üreticilerdeki HUD (üst %21 bant) yatay için yeniden yerleştirilir: şerit üst orta, altyazı alt orta (alt %12 boş değil, yatayda Shorts arayüzü yok ama kenar boşluğu bırak), etiketler sahneye yakın. `--prev` ile yarı çözünürlük önizleme.
+
+- Günlük durum (2026-12-06): Bölüm 20 (yemek-icat, P3s4XuXbKK4, 03:00Z) ve Uzun Bölüm 2 (uzun2-cim, Tm6lT7N-GEE, 09:00Z) yüklendi. Günlük görev 2026-12-07 için BÖLÜM 21 (kısa, publishAt 03:00Z, söz verildi) ve UZUN BÖLÜM 3 (yatay ~50 sn, publishAt 09:00Z, söz verildi) üretir; yemek-icat ve uzun2-cim klasörlerini tekrar yükleme. Şablonlar: generators/yemek_icat.py (dikey ev + sert kesimli sürekli kamera + --patch ile kısmi yeniden render), generators/uzun_cim.py (yatay bahçe, at/robot/kutu).
