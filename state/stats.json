@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-07T01:42:35+00:00",
+  "at": "2026-12-07T16:55:39+00:00",
   "channel": "Kodla Görelim",
   "subscribers": 6,
   "subscribersHidden": false,
-  "views": 21402,
-  "videos": 24,
+  "views": 21536,
+  "videos": 26,
   "perVideo": [
     {
       "videoId": "LDcOcokGKYQ",
@@ -23,7 +23,7 @@
     {
       "videoId": "_BoG4DyUln0",
       "privacy": "public",
-      "views": 514,
+      "views": 521,
       "likes": 2,
       "comments": 0
     },
@@ -149,14 +149,14 @@
     {
       "videoId": "eBRGEiFdKhY",
       "privacy": "public",
-      "views": 1049,
+      "views": 1059,
       "likes": 5,
       "comments": 0
     },
     {
       "videoId": "czU-omxHbgk",
       "privacy": "public",
-      "views": 1490,
+      "views": 1495,
       "likes": 3,
       "comments": 0
     },
@@ -170,7 +170,7 @@
     {
       "videoId": "P3s4XuXbKK4",
       "privacy": "public",
-      "views": 1133,
+      "views": 1135,
       "likes": 8,
       "comments": 0
     },
@@ -178,6 +178,20 @@
       "videoId": "Tm6lT7N-GEE",
       "privacy": "public",
       "views": 1,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "videoId": "Xtn5yKkRync",
+      "privacy": "public",
+      "views": 1130,
+      "likes": 6,
+      "comments": 0
+    },
+    {
+      "videoId": "rjz2dPBSp5c",
+      "privacy": "public",
+      "views": 0,
       "likes": 0,
       "comments": 0
     }
