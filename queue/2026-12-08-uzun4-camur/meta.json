@@ -1,0 +1,19 @@
+{
+  "title": "Süt kamyonu çamura saplandı: at, robot, gölet! (icat zinciri, uzun bölüm 4)",
+  "description": "Kodla Görelim, Uzun Bölüm 4. Köy yolunda süt kamyonu çamura saplandı. Tekerler dönüyor ama kamyon kıpırdamıyor. Bir at bağlarsın, ama at çok güçlü: kamyon çamurdan fırlar, çiti yıkar ve gölete düşer. Robota çektirirsin, ama robot kamyonu çamura geri çeker ve kamyon yine saplanır. Sonunda halatı bir direğe bağlayıp atı direğin etrafında döndürürsün: halat sarılır, kamyon yavaşça çamurdan çıkar. Tebrikler, vinci icat ettin! Süt biraz dökülmüş ama olsun.\n\nSen olsan ne icat ederdin? Yorumlara yaz, en komik fikri sahneye koyalım.\n\nÖnceki uzun bölüm: Uzun Bölüm 3, kamp gecesi: https://www.youtube.com/watch?v=rjz2dPBSp5c\nSıradaki: Uzun Bölüm 5, yarın 12:00 (Türkiye saati). Her sabah 06:00'da da kısa bir bölüm çıkıyor.\n\nGörüntü Python ile kodla üretilmiş 3B animasyondur; yol, çit, gölet, direk ve ip kodla çizilmiştir. Süt kamyonu: CesiumMilkTruck, Cesium (CC-BY 4.0), Khronos glTF Sample Assets. At: Horse, mirada (three.js örnek modeli). Robot: RobotExpressive, Tomás Laulhé (CC0). Erkek karakter: CC0 açık lisanslı Male Base Mesh modelinden uyarlanmıştır. Anlatıcı sesi yapay zekâ ses sentezidir (CC0 açık model). Arka plan müziği kodla üretilmiş özgün müziktir.\n\nBu video yapay zekâ yardımıyla hazırlanmıştır.",
+  "tags": [
+    "icat",
+    "komik",
+    "3d animasyon",
+    "kamyon",
+    "çamur",
+    "at",
+    "robot",
+    "vinç",
+    "kodla görelim",
+    "uzun bölüm"
+  ],
+  "privacyStatus": "public",
+  "containsSyntheticMedia": false,
+  "publishAt": "2026-12-08T09:00:00Z"
+}
