@@ -1,0 +1,17 @@
+{
+  "title": "Elmalar çok yüksekte: at, robot, gölet, köprü! (icat zinciri, uzun bölüm 5)",
+  "description": "Kodla Görelim, Uzun Bölüm 5. Ağacın tepesinde kıpkırmızı elmalar var ama çok yüksekte. Bir at bağlarsın, at çok güçlü: ağaç kökünden sökülür, devrilir ve elmalar gölete yağar. Robotu gönderirsin ama robot çok ağır, gölete batar ve elmalar yüzmeye devam eder. Sonunda devrilen ağacı köprü yaparsın, gövdenin üstünden yürür ve elmaları tek tek toplarsın. Tebrikler, köprüyü icat ettin!\n\nSen olsan ne icat ederdin? Yorumlara yaz, en komik fikri sahneye koyalım.\n\nÖnceki uzun bölüm: Uzun Bölüm 4, çamura saplanan süt kamyonu: https://www.youtube.com/watch?v=Etp7tuk7aaY\nSıradaki: Uzun Bölüm 6, yarın 12:00 (Türkiye saati). Her sabah 06:00'da da dikey kısa bölüm çıkıyor.\n\nGörüntü Python ile kodla üretilmiş 3B animasyondur; ağaç, elmalar, gölet ve sahne kodla çizilmiştir. Karakterler ve modeller: erkek karakter CC0 Male Base Mesh modelinden uyarlanmıştır; robot RobotExpressive (Tomás Laulhé, CC0); at modeli (mirada, three.js örnek modelleri). Anlatıcı sesi yapay zekâ ses sentezidir (CC0 açık model). Arka plan müziği kodla üretilmiş özgün müziktir.\n\nBu video yapay zekâ yardımıyla hazırlanmıştır.",
+  "tags": [
+    "icat",
+    "komik",
+    "3d animasyon",
+    "elma",
+    "at",
+    "robot",
+    "kodla görelim",
+    "uzun bölüm"
+  ],
+  "privacyStatus": "public",
+  "containsSyntheticMedia": false,
+  "publishAt": "2026-12-09T09:00:00Z"
+}
