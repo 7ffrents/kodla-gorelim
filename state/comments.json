@@ -116,26 +116,7 @@
       "replyItems": []
     }
   ],
-  "Zz81d5Fh-oU": [
-    {
-      "id": "Ugxpe8HHHNtwY57mr6l4AaABAg",
-      "author": "@KralBMW-baba",
-      "fromOwner": false,
-      "text": "1,53",
-      "publishedAt": "2026-11-29T08:15:50Z",
-      "likes": 0,
-      "replies": 1,
-      "replyItems": [
-        {
-          "id": "Ugxpe8HHHNtwY57mr6l4AaABAg.Admt5dkkvENAdmtLCl6o-k",
-          "author": "@kodlagorelim",
-          "fromOwner": true,
-          "text": "Tahmin için sağ ol! 1,53 biraz fazla: 1,2 boy bile ilk dominoda durdu. Bu modelde (2B, aynı itiş ve sürtünme) devrilebilen en geniş boşluk yaklaşık 1,09 boy çıktı, yani 1,05 ile 1,2 arası. Gerçek dominolarda itişe göre değişir. Yarınki bölümde dominolar büyüyünce bakalım ne olacak.",
-          "publishedAt": "2026-11-29T08:17:58Z"
-        }
-      ]
-    }
-  ],
+  "Zz81d5Fh-oU": [],
   "KLw7QUsdues": [
     {
       "id": "UgzArKf0lp_Vl_9z1mx4AaABAg",
@@ -275,5 +256,7 @@
   ],
   "Etp7tuk7aaY": [],
   "y0HsGyn2B2Y": [],
-  "0h0YQ-dQId4": []
+  "0h0YQ-dQId4": [],
+  "b0k3NKKkKZQ": [],
+  "mqzkYRUGe4Y": []
 }
