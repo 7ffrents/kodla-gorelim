@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-15T01:43:00+00:00",
+  "at": "2026-12-16T01:06:42+00:00",
   "channel": "Kodla Görelim",
-  "subscribers": 9,
+  "subscribers": 10,
   "subscribersHidden": false,
-  "views": 30486,
-  "videos": 40,
+  "views": 31806,
+  "videos": 42,
   "perVideo": [
     {
       "videoId": "LDcOcokGKYQ",
@@ -79,7 +79,7 @@
     {
       "videoId": "Zz81d5Fh-oU",
       "privacy": "public",
-      "views": 1178,
+      "views": 1179,
       "likes": 1,
       "comments": 0
     },
@@ -184,7 +184,7 @@
     {
       "videoId": "Xtn5yKkRync",
       "privacy": "public",
-      "views": 1129,
+      "views": 1130,
       "likes": 6,
       "comments": 1
     },
@@ -198,7 +198,7 @@
     {
       "videoId": "69zARR8bIzk",
       "privacy": "public",
-      "views": 1029,
+      "views": 1030,
       "likes": 2,
       "comments": 2
     },
@@ -226,7 +226,7 @@
     {
       "videoId": "b0k3NKKkKZQ",
       "privacy": "public",
-      "views": 1282,
+      "views": 1285,
       "likes": 4,
       "comments": 0
     },
@@ -240,7 +240,7 @@
     {
       "videoId": "yEdHLVAzTfA",
       "privacy": "public",
-      "views": 1221,
+      "views": 1224,
       "likes": 4,
       "comments": 0
     },
@@ -254,7 +254,7 @@
     {
       "videoId": "YoIuHdgzDJM",
       "privacy": "public",
-      "views": 1028,
+      "views": 1029,
       "likes": 2,
       "comments": 0
     },
@@ -268,7 +268,7 @@
     {
       "videoId": "FKnBsfY4lxY",
       "privacy": "public",
-      "views": 960,
+      "views": 959,
       "likes": 6,
       "comments": 0
     },
@@ -282,16 +282,30 @@
     {
       "videoId": "RwfbhsP_FE4",
       "privacy": "public",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0
     },
     {
       "videoId": "7Rz_proYarw",
       "privacy": "public",
-      "views": 1149,
+      "views": 1150,
+      "likes": 7,
+      "comments": 2
+    },
+    {
+      "videoId": "spkjgwKsOuc",
+      "privacy": "public",
+      "views": 1148,
       "likes": 7,
       "comments": 1
+    },
+    {
+      "videoId": "WpUJv_R1Yik",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
     }
   ]
 }
