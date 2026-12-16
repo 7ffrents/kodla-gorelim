@@ -274,8 +274,29 @@
       "text": "İlk",
       "publishedAt": "2026-12-14T07:11:56Z",
       "likes": 0,
+      "replies": 1,
+      "replyItems": [
+        {
+          "id": "Ugw0iXngXd3pSSIwUsx4AaABAg.AeOOhe52kkKAeQOdE9__ti",
+          "author": "@kodlagorelim",
+          "fromOwner": true,
+          "text": "İlk gelen sen oldun, hoş geldin! 😄 Bu bölümde cips kanepeden kalkmadan robot süpürgeye gitti. Sen olsan cipsi hangi icatla alırdın?",
+          "publishedAt": "2026-12-15T01:49:48Z"
+        }
+      ]
+    }
+  ],
+  "spkjgwKsOuc": [
+    {
+      "id": "UgzrhZIqokxAFYj704J4AaABAg",
+      "author": "@Frdji",
+      "fromOwner": false,
+      "text": "Misafir Gözlemleyicimi?😂",
+      "publishedAt": "2026-12-15T15:45:23Z",
+      "likes": 0,
       "replies": 0,
       "replyItems": []
     }
-  ]
+  ],
+  "WpUJv_R1Yik": []
 }
