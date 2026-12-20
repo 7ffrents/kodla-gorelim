@@ -1,0 +1,18 @@
+{
+  "title": "Yem içeride, kapı kilitli sanıyorsun: at, robot, baş aşağı merdiven! (icat zinciri, uzun bölüm 16)",
+  "description": "Kodla Görelim, Uzun Bölüm 16. Ahırın kapısı kilitli sanıyorsun ve yem içeride. Samanlık penceresinden girmek için merdiveni ipe bağlayıp atla sabitletirsin. Ama at çok güçlü, merdiven geri devrilir ve yere yatar. Robotu merdiveni dikmeye gönderirsin ama robot merdiveni baş aşağı diker ve basamaklar ters kalır. Şimdi merdiven baş aşağı, pencere yüksekte ve yem hâlâ içeride. Tebrikler, baş aşağı merdiveni icat ettin! Meğer kapı kilitli değilmiş, sadece iterek açılıyormuş.\n\nSen olsan ne icat ederdin? Yorumlara yaz, en komik fikri sahneye koyalım.\n\nÖnceki uzun bölüm: Uzun Bölüm 15, ahırın kapısı ters takılıyor: https://www.youtube.com/watch?v=rxdoP85mngg\nSıradaki: Uzun Bölüm 17, yarın 12:00 (Türkiye saati). Her sabah 06:00'da da dikey kısa bölüm çıkıyor.\n\nGörüntü Python ile kodla üretilmiş 3B animasyondur; çiftlik, ahır, merdiven, çit ve ağaçlar kodla çizilmiştir. Karakterler ve modeller: erkek karakter CC0 açık lisanslı Male Base Mesh modelinden uyarlanmıştır; at: three.js örnek modeli (Horse, mirada); robot: RobotExpressive, Tomás Laulhé (CC0). Modeller video üretilirken indirilmiştir. Anlatıcı sesi yapay zekâ ses sentezidir (CC0 açık model). Arka plan müziği kodla üretilmiş özgün müziktir.\n\nBu video yapay zekâ yardımıyla hazırlanmıştır.",
+  "tags": [
+    "icat",
+    "komik",
+    "3d animasyon",
+    "ahır",
+    "merdiven",
+    "robot",
+    "at",
+    "çiftlik",
+    "kodla görelim"
+  ],
+  "privacyStatus": "public",
+  "containsSyntheticMedia": false,
+  "publishAt": "2026-12-20T09:00:00Z"
+}
