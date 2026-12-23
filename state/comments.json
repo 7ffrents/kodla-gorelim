@@ -138,7 +138,26 @@
     }
   ],
   "zXDMbMBaFhE": [],
-  "EU-JBh9aVes": [],
+  "EU-JBh9aVes": [
+    {
+      "id": "UgwdBzfVzgle4quJqYl4AaABAg",
+      "author": "@esinmisimmmm",
+      "fromOwner": false,
+      "text": "Diş sonra vantilatör",
+      "publishedAt": "2026-11-30T10:36:30Z",
+      "likes": 1,
+      "replies": 1,
+      "replyItems": [
+        {
+          "id": "UgwdBzfVzgle4quJqYl4AaABAg.AdphzjltZ3VAdrKuHd5Bq8",
+          "author": "@kodlagorelim",
+          "fromOwner": true,
+          "text": "Buz önce, vantilatör sonra: videodaki soğuk rüzgâr hilesi tam bu sıralamayla çalışıyor 😄 Sen buzu evde nasıl bulurdun?",
+          "publishedAt": "2026-12-01T01:44:31Z"
+        }
+      ]
+    }
+  ],
   "j2djzILWs5w": [
     {
       "id": "UgxI56J0nD_us055STh4AaABAg",
@@ -302,5 +321,7 @@
       "replyItems": []
     }
   ],
-  "a-bgcAqsfoc": []
+  "a-bgcAqsfoc": [],
+  "ppMhr-tvwfw": [],
+  "YHIs5qsyvhY": []
 }
