@@ -1,0 +1,17 @@
+{
+  "title": "Fener söndü, gemi karanlıkta: at, robot, baş aşağı fener! (icat zinciri, uzun bölüm 19)",
+  "description": "Kodla Görelim, Uzun Bölüm 19. Akşam oldu ve fener söndü, gemi karanlıkta kaldı. Fenere çıkamazsın. Feneri ipe bağlayıp ata çektirirsin. Ama at çok güçlü, fener devrilir ve lamba kuma çarpar. Robotu feneri dikmeye gönderirsin ama robot feneri baş aşağı diker. Şimdi fener baş aşağı, lamba yerde ve gemi hâlâ karanlıkta. Tebrikler, baş aşağı feneri icat ettin! Meğer kulübenin fişi çıkıkmış, takınca ışık yanıyormuş.\n\nSen olsan ne icat ederdin? Yorumlara yaz, en komik fikri sahneye koyalım.\n\nÖnceki uzun bölüm: Uzun Bölüm 18, baş aşağı rüzgâr türbini: https://www.youtube.com/watch?v=YHIs5qsyvhY\nSıradaki: Uzun Bölüm 20, yarın 12:00 (Türkiye saati). Her sabah 06:00'da da dikey kısa bölüm çıkıyor.\n\nGörüntü Python ile kodla üretilmiş 3B animasyondur; deniz kıyısı, fener, kulübe ve kablo kodla çizilmiştir. Karakterler ve modeller: erkek karakter CC0 açık lisanslı Male Base Mesh modelinden uyarlanmıştır; at: three.js örnek modeli (Horse, mirada); robot: RobotExpressive, Tomás Laulhé (CC0). Modeller video üretilirken indirilmiştir. Anlatıcı sesi yapay zekâ ses sentezidir (CC0 açık model). Arka plan müziği kodla üretilmiş özgün müziktir.\n\nBu video yapay zekâ yardımıyla hazırlanmıştır.",
+  "tags": [
+    "icat",
+    "komik",
+    "3d animasyon",
+    "fener",
+    "robot",
+    "at",
+    "deniz kıyısı",
+    "kodla görelim"
+  ],
+  "privacyStatus": "public",
+  "containsSyntheticMedia": false,
+  "publishAt": "2026-12-23T09:00:00Z"
+}
