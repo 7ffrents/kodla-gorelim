@@ -461,5 +461,21 @@
     "actualPrivacy": "private",
     "scheduledPublishAt": "2026-12-23T09:00:00Z",
     "uploadedAt": "2026-12-23T02:30:03+00:00"
+  },
+  "2026-12-24-kutuphane-icat": {
+    "videoId": "-eSo_1oa1sU",
+    "title": "Kitap kütüphanenin öbür ucunda: kalkmadan nasıl alırsın? #icat #Shorts",
+    "requestedPrivacy": "public",
+    "actualPrivacy": "private",
+    "scheduledPublishAt": "2026-12-24T03:00:00Z",
+    "uploadedAt": "2026-12-24T02:40:55+00:00"
+  },
+  "2026-12-24-uzun20-kule": {
+    "videoId": "LDGHeLLU1o0",
+    "title": "Çan çalmıyor, köy uyanmıyor: at, robot, baş aşağı kule! (icat zinciri, uzun bölüm 20)",
+    "requestedPrivacy": "public",
+    "actualPrivacy": "private",
+    "scheduledPublishAt": "2026-12-24T09:00:00Z",
+    "uploadedAt": "2026-12-24T02:40:57+00:00"
   }
 }
