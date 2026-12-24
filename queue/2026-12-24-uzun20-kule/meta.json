@@ -1,0 +1,17 @@
+{
+  "title": "Çan çalmıyor, köy uyanmıyor: at, robot, baş aşağı kule! (icat zinciri, uzun bölüm 20)",
+  "description": "Kodla Görelim, Uzun Bölüm 20. Sabah oldu ve köyün çanı çalmıyor, kimse uyanmıyor. Kuleye çıkamazsın. Kuleyi ipe bağlayıp ata çektirirsin. Ama at çok güçlü, kule devrilir ve çan çimene düşer. Robotu kuleyi dikmeye gönderirsin ama robot kuleyi baş aşağı diker. Şimdi kule baş aşağı, çan yerde ve köy hâlâ uyuyor. Tebrikler, baş aşağı çan kulesini icat ettin! Çan yere vurunca çaldı, köy uyandı. Ama saat gece üçmüş.\n\nSen olsan ne icat ederdin? Yorumlara yaz, en komik fikri sahneye koyalım.\n\nÖnceki uzun bölüm: Uzun Bölüm 19, baş aşağı fener: https://www.youtube.com/watch?v=swk1KquK12k\nSıradaki: Uzun Bölüm 21, yarın 12:00 (Türkiye saati). Her sabah 06:00'da da dikey kısa bölüm çıkıyor.\n\nGörüntü Python ile kodla üretilmiş 3B animasyondur; gece yaylası, taş evler, çan kulesi ve çit kodla çizilmiştir. Karakterler ve modeller: erkek karakter CC0 açık lisanslı Male Base Mesh modelinden uyarlanmıştır; at: three.js örnek modeli (Horse, mirada); robot: RobotExpressive, Tomás Laulhé (CC0). Modeller video üretilirken indirilmiştir. Anlatıcı sesi yapay zekâ ses sentezidir (CC0 açık model). Arka plan müziği kodla üretilmiş özgün müziktir.\n\nBu video yapay zekâ yardımıyla hazırlanmıştır.",
+  "tags": [
+    "icat",
+    "komik",
+    "3d animasyon",
+    "çan kulesi",
+    "robot",
+    "at",
+    "köy",
+    "kodla görelim"
+  ],
+  "privacyStatus": "public",
+  "containsSyntheticMedia": false,
+  "publishAt": "2026-12-24T09:00:00Z"
+}
