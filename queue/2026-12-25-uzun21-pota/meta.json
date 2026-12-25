@@ -1,0 +1,17 @@
+{
+  "title": "Pota çok yüksek, top girmiyor: at, robot, baş aşağı pota! (icat zinciri, uzun bölüm 21)",
+  "description": "Kodla Görelim, Uzun Bölüm 21. Pota çok yüksek ve top içeri girmiyor. Potaya çıkamazsın. Potayı ipe bağlayıp ata çektirirsin. Ama at çok güçlü, pota devrilir ve çember yere düşer. Robotu potayı dikmeye gönderirsin ama robot potayı baş aşağı diker. Şimdi pota baş aşağı, çember yerde. Tebrikler, baş aşağı potayı icat ettin! Top girdi, sayı iki sıfır. Ama rakip yokmuş, sahada tek başınaymışsın.\n\nSen olsan ne icat ederdin? Yorumlara yaz, en komik fikri sahneye koyalım.\n\nÖnceki uzun bölüm: Uzun Bölüm 20, baş aşağı çan kulesi: https://www.youtube.com/watch?v=LDGHeLLU1o0\nSıradaki: Uzun Bölüm 22, yarın 12:00 (Türkiye saati). Her sabah 06:00'da da dikey kısa bölüm çıkıyor.\n\nGörüntü Python ile kodla üretilmiş 3B animasyondur; okul bahçesi, okul binası, pota ve saha çizgileri kodla çizilmiştir. Karakterler ve modeller: erkek karakter CC0 açık lisanslı Male Base Mesh modelinden uyarlanmıştır; at: three.js örnek modeli (Horse, mirada); robot: RobotExpressive, Tomás Laulhé (CC0). Modeller video üretilirken indirilmiştir. Anlatıcı sesi yapay zekâ ses sentezidir (CC0 açık model). Arka plan müziği kodla üretilmiş özgün müziktir.\n\nBu video yapay zekâ yardımıyla hazırlanmıştır.",
+  "tags": [
+    "icat",
+    "komik",
+    "3d animasyon",
+    "basketbol",
+    "pota",
+    "robot",
+    "at",
+    "kodla görelim"
+  ],
+  "privacyStatus": "public",
+  "containsSyntheticMedia": false,
+  "publishAt": "2026-12-25T09:00:00Z"
+}
