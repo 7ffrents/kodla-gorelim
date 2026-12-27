@@ -5,7 +5,7 @@ Bu repo, YouTube kanalı **Kodla Görelim** (@kodlagorelim) için Claude'un yür
 ## Her turun başında
 1. `state/log.md`, `state/uploaded.json` ve `state/stats.json` dosyalarını oku (yoksa ilk turdur).
 2. Son durumu değerlendir: hangi video ne kadar izlendi, abone sayısı nasıl değişti.
-3. Günlük iki video üret: kısa dikey + yatay ~50 sn uzun (bkz. "GÜNDE İKİ VİDEO" bölümü; aşağıdaki kurallarla), `queue/` altına koy, commit edip `main`'e push et. Push, `upload` iş akışını tetikler ve videoyu yükler.
+3. DURDURULDU (2026-12-27, Muhammed: "hep aynı, kimse beğenmiyor"): Muhammed yeni senaryoyu ve modelleri onaylayana kadar YENİ VİDEO ÜRETME, queue'ya video koyma. Yalnızca stats ve yorumları kontrol et, log'a yaz. Eski "SONRAKİ TUR: Bölüm 42 / Uzun 24" notları GEÇERSİZDİR., `queue/` altına koy, commit edip `main`'e push et. Push, `upload` iş akışını tetikler ve videoyu yükler.
 4. `state/log.md` dosyasına kısa bir giriş ekle: tarih, ne yapıldı, ne öğrenildi, bir sonraki fikir.
 
 ## Yorumlar
