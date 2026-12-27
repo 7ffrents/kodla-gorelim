@@ -280,7 +280,10 @@ class Engine:
                 tex.use(location=1); p["tex"].value = 1; p["useTex"].value = 1
             else:
                 p["useTex"].value = 0
+            # glTF yuzleri CCW; motorun kendi sekilleri CW. Ters kalirsa dis yuz kesilir, ic yuz gorunur (seffaf/oyuk model hatasi).
+            self.ctx.front_face = "ccw"
             vao.render()
+            self.ctx.front_face = "cw"
 
     def shadow_begin(self, center, extent=9.0):
         """Isik gozunden derinlik gecisi (yonlu isik, ortografik)."""
