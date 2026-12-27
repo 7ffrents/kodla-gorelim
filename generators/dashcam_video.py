@@ -299,7 +299,7 @@ def crash_car_state(t):
     """(vis, M, extra): sol seritte arac, kayip direge carpar"""
     tk = TLN.t_k
     g_k = tl_at(int(round(tk * FPS)))
-    sc0 = g_k[1] + 62.0
+    sc0 = g_k[1] + 42.0
     vc = max(40.0, g_k[2] - 6.0)
     if t < tk - 6 or t > tk + 14: return None
     u = t - tk
@@ -413,6 +413,7 @@ class Scene:
         self.traffic = oncoming_cars()
         self.DB = Debris()
         self.men = None
+        self.cars = None
         self.rain = D.Rain()
         # on cam
         n = TLN.N
@@ -435,8 +436,17 @@ class Scene:
 
     def ensure_men(self):
         if self.men is None:
-            from man3d import Man
-            self.men = [Man(self.eng, "man%d" % k, sweater=p["col"], pants=p["pants"]) for k, p in enumerate(PEOPLE)]
+            import models_ext as ME
+            ME.fetch_models()
+            self.men = ME.PeopleLib(self.eng)
+        return self.men
+
+    def ensure_cars(self):
+        if self.cars is None:
+            import models_ext as ME
+            ME.fetch_models()
+            self.cars = ME.CarLib(self.eng)
+        return self.cars
 
     # --- isiklar
     def lights(self, cam_s, t, extra):
@@ -473,26 +483,25 @@ class Scene:
         for b in range(rng_b[0], rng_b[1]):
             wd.draw_objs(wd.block(b), 0, 0)
         # trafik
-        for c in self.traffic:
+        CL = self.ensure_cars()
+        for ci, c in enumerate(self.traffic):
             s_c = c["s0"] - c["v"] * t
             if abs(s_c - cam_s) > 380: continue
             M = T(c["x"], 0, -s_c) @ Ry(math.pi)
-            for q in World.car_items(M, c["col"], head=True, tail=False):
-                kw = dict(q[3]); kw.pop("kind", None); eng.draw(q[0], q[1], q[2], **kw)
+            mdl = ("ferrari", "CarConcept", "CesiumMilkTruck", "CarConcept", "ferrari")[ci % 5]
+            lod = "hi" if abs(s_c - cam_s) < 70 else "lo"
+            CL.draw(M, mdl, c["col"], head=True, tail=False, lod=lod)
         # dinamik olaylar
         sc = splash_car_state(t)
         if sc is not None and t < TLN.t_c + 2.6:
             M = T(sc["x"], 0, -sc["s"]) @ Ry(math.pi / 2)
-            for q in World.car_items(M, "#e6e6e6", head=True, tail=True):
-                kw = dict(q[3]); kw.pop("kind", None); eng.draw(q[0], q[1], q[2], **kw)
+            CL.draw(M, "CarConcept", "#e6e6e6", head=True, tail=True)
         cc = crash_car_state(t)
         if cc is not None:
             M = T(cc["x"], 0, -cc["s"]) @ Ry(-cc["yaw"]) @ Rz(cc["roll"])
-            items = World.car_items(M, "#b7242a", head=cc["lights"], tail=True, brake=True)
-            for q in items:
-                kw = dict(q[3]); kw.pop("kind", None); eng.draw(q[0], q[1], q[2], **kw)
+            CL.draw(M, "ferrari", "#b7242a", head=cc["lights"], tail=True, brake=True)
             # direk
-            ps = TLN.rows[min(len(TLN.rows) - 1, int(round(TLN.t_k * FPS)))][1] + 62.0
+            ps = TLN.rows[min(len(TLN.rows) - 1, int(round(TLN.t_k * FPS)))][1] + 42.0
             vc = max(40.0, tl_at(int(round(TLN.t_k * FPS)))[2] - 6.0)
             s_imp = ps + vc * 1.45
             tilt = 0.0
@@ -500,15 +509,13 @@ class Scene:
             eng.draw("cyl", T(-12.0, 5.5, -s_imp) @ Rz(tilt) @ S(0.35, 11.0, 0.35), "#3a2f26")
         # insanlar
         if mode == "ground" and t < 11.0:
-            self.ensure_men()
+            PL = self.ensure_men()
             for k, p in enumerate(PEOPLE):
                 st = person_at(p, t)
                 if st is None: continue
                 x, s_, yaw = st
                 M = T(x, 0, -s_) @ Ry(yaw)
-                self.men[k].walk((t - p["t0"]) * 13.0, amp=0.85, bounce=0.07)
-                self.men[k].push()
-                self.men[k].draw(M, expr=0.3)
+                PL.draw(k, M, t - p["t0"], anim="run", rate=1.4)
         # hortum
         sT = tornado_s(t)
         near = abs(sT - cam_s) < 900
