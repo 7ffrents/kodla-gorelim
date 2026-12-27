@@ -186,7 +186,7 @@ class Siren:
             eng.add_mesh("siren_" + k, parts, np.eye(4))
         self.keys = list(P)
 
-    def draw(self, M, head=0.0, rotor_pulley=0.0, detail=True):
+    def draw(self, M, head=0.0, fan=0.0, detail=True):
         eng = self.eng; M = np.asarray(M, float)
         eng.draw_mesh("siren_rot", M, spec=0.25)
         H = M @ T(0, 0.34, 0) @ Ry(head)
@@ -201,6 +201,9 @@ class Siren:
         eng.draw_mesh("siren_drum", D, spec=0.45)
         eng.draw_mesh("siren_motor", D, spec=0.2)
         eng.draw_mesh("siren_horn", D, spec=0.55)
+        if detail:
+            for i in range(6):   # ufleyici girisinde donen kanatlar
+                eng.draw("box", B @ Rz(-math.pi / 2) @ T(0, 0.345, 0) @ Ry(fan + i * math.pi / 3) @ T(0.05, 0, 0) @ S(0.10, 0.012, 0.034), "#c9ced2", spec=0.4)
         if detail:
             dr = 0.38
             # iki sira port (delik) yuvasi: tambur govdesinde koyu dikdortgenler (ust sira 5/6, alt sira 4/5 port orani)
