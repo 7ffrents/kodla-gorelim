@@ -205,6 +205,11 @@ class Siren:
             for i in range(6):   # ufleyici girisinde donen kanatlar
                 eng.draw("box", B @ Rz(-math.pi / 2) @ T(0, 0.345, 0) @ Ry(fan + i * math.pi / 3) @ T(0.05, 0, 0) @ S(0.10, 0.012, 0.034), "#c9ced2", spec=0.4)
         if detail:
+            self.drum_detail(D, B)
+
+    def drum_detail(self, D, B=None):
+        eng = self.eng
+        if True:
             dr = 0.38
             # iki sira port (delik) yuvasi: tambur govdesinde koyu dikdortgenler (ust sira 5/6, alt sira 4/5 port orani)
             for ring, (n, zc) in enumerate(((24, 0.185), (30, 0.285))):
@@ -220,6 +225,6 @@ class Siren:
                 a = 2 * math.pi * i / 18
                 eng.draw("cyl", D @ Rz(a) @ T(0.40, 0, 0.49) @ Rx(math.pi / 2) @ S(0.03, 0.09, 0.03), "#bfc4c8", spec=0.6)
             # ufleyici cıvataları
-            for i in range(14):
+            for i in range(14 if B is not None else 0):
                 a = 2 * math.pi * i / 14
                 eng.draw("cyl", B @ Rz(-math.pi / 2) @ T(0, 0.205, 0) @ Ry(a) @ T(0.29, 0, 0) @ S(0.035, 0.035, 0.035), "#bfc4c8", spec=0.6)
