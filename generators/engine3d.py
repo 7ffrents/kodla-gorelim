@@ -89,7 +89,7 @@ def _cyl(ns=64):
             P.append((x * .5, y, z * .5)); N.append((x, 0, z))
         for y, ny in ((.5, 1), (-.5, -1)):
             tri = [(0, y, 0), (x0 * .5, y, z0 * .5), (x1 * .5, y, z1 * .5)]
-            if ny > 0: tri = [tri[0], tri[2], tri[1]]
+            if ny < 0: tri = [tri[0], tri[2], tri[1]]   # ust kapak disariya baksin (eskiden ters: ust yuz kesiliyordu)
             for q in tri:
                 P.append(q); N.append((0, ny, 0))
     return np.hstack([np.array(P), np.array(N)]).astype("f4")

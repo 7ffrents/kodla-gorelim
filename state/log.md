@@ -287,3 +287,5 @@
 ## 2026-12-27 (Muhammed oturumu)
 - Muhammed geri bildirimi: modeller şeffaf/içi görünüyordu (kök neden: glTF yüz sırası, engine3d draw_mesh düzeltildi); videolar hep aynı şablon (Kalkmak? Asla + azarlayan kapanış + ip/devrilme zinciri), okul/öğrenci göndermeleri, üst bar ve yazılar istenmiyor; TTS yeniden yapılacak; modeller birlikte seçilecek. Bkz. CLAUDE.md "MUHAMMED GERİ BİLDİRİMİ".
 - KARAR: günlük üretim DURDURULDU. Önceki "SONRAKİ TUR: Bölüm 42 / Uzun 24" talimatları iptal. Muhammed yeni senaryo, model ve TTS'i onaylayana kadar video üretme.
+
+2026-12-27 (Muhammed oturumu, siren): Thunderbolt 1003T "nasil yaparsin" videosu icin senaryo onaylandi ("yap"). generators/siren3d.py yazildi (kodla kurulmus siren: rotator, ufleyici, tambur+port halkalari, valf kutulari, kanatli motor, kare korna). siren_test.py ile 4 aci + adam olcek karesi Muhammed'e gosterildi; onay bekleniyor. engine3d.py: cyl ust kapak sargisi duzeltildi (ust yuz kesiliyordu). Adam (man3d) glTF sargi duzeltmesiyle dolu gorunuyor (dogrulandi). Render ve yukleme yok; Muhammed "yukle" demeden yuklenmeyecek.
