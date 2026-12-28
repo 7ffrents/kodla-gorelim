@@ -61,36 +61,100 @@ void main(){
     float ed = step(f.x,0.04)+step(f.y,0.04);
     base = color*(0.85+0.3*vnoise(vW.xz*6.0))*(1.0-0.3*min(ed,1.0));
     wt = 0.45; g = 1.0;
-  } else if(mat==12){ // bina cephesi: pencereler + dukkan vitrini
-    float up = n.y;
-    if(abs(up)>0.5){ base = color*0.5; }
+  } else if(mat==12 || mat==17){ // bina cephesi: gercekci pencere/cerceve/korkuluk, dukkan vitrini, tugla, leke
+    bool house = (mat==17);
+    if(abs(n.y)>0.5){ base = color*0.30*(0.7+0.6*fbm(vW.xz*0.7)); wt = 0.35; g = 0.5; }
     else {
-      float u = (abs(n.x)>0.5) ? vW.z : vW.x; float y = vW.y;
-      vec2 cell = vec2(floor(u/3.2), floor(y/3.6));
-      vec2 f = vec2(fract(u/3.2), fract(y/3.6));
-      float h1 = hash(cell + p1*37.0);
-      float h2 = hash(cell*1.7 + p1*11.0 + 5.0);
-      base = color*(0.8+0.3*vnoise(vec2(u,y)*1.5));
-      if(y < 4.2){ // zemin kat: genis vitrin + tabela
-        float cw = floor(u/5.0); float fr = fract(u/5.0);
-        float hs = hash(vec2(cw, p1*13.0));
-        if(y>0.35 && y<3.1 && fr>0.08 && fr<0.92){
-          vec3 sc = mix(vec3(1.0,0.82,0.55), vec3(0.75,0.9,1.0), hs);
-          if(hs>0.85) sc = vec3(1.0,0.45,0.35);
-          emit = sc*(0.30+0.25*fbm(vec2(u*3.0,y*3.0)))*(0.7+0.7*step(0.18,hs));
-          base = vec3(0.02); em = 0.0;
+      bool street = abs(n.x)>0.5;
+      float u = street ? vW.z : vW.x; float y = vW.y;
+      float st = fract(p1*7.31), st2 = fract(p1*13.7), st3 = fract(p1*29.3), st4 = fract(p1*3.17);
+      float cw = house ? 3.2 : mix(2.7, 3.9, st);
+      float fh = house ? 2.9 : mix(3.2, 3.9, st2);
+      float gf = house ? 0.0 : 4.6;
+      float det = 1.0 - smoothstep(60.0, 230.0, dist);
+      float nz = vnoise(vec2(u*1.3, y*1.3))*det + 0.5*(1.0-det);
+      float stain = vnoise(vec2(u*2.1, y*0.07+p1*20.0))*det + 0.4*(1.0-det);
+      vec3 wall = color*(0.9+0.5*nz)*(1.0-0.38*smoothstep(0.5,0.85,stain));
+      if(st3<0.38 && !house){
+        vec2 bp = vec2(u/0.44 + 0.5*floor(y/0.14), y/0.14); vec2 bf = fract(bp);
+        float mortar = min(step(bf.x,0.07)+step(bf.y,0.13),1.0);
+        wall = mix(wall, wall*0.5, mortar*det)*(0.88+0.25*hash(floor(bp))*det);
+      }
+      base = wall; float skip = 0.0;
+      bool shop = street && !house && y<gf;
+      if(shop){
+        float bw = 4.6+3.0*hash(vec2(floor(u/9.0), p1*5.0));
+        float cwi = floor(u/bw); float fr = fract(u/bw);
+        float hs = hash(vec2(cwi, p1*13.0));
+        float hs2 = hash(vec2(cwi*3.1, p1*17.0));
+        base = wall*0.7; // cephe
+        if(y<0.5) base = wall*0.45;
+        if(y>0.5 && y<3.25 && fr>0.07 && fr<0.93){
+          float mull = step(abs(fr-0.5)*bw, 0.06) + step(abs(fr-0.5)*bw, 0.0) ;
+          float mull2 = step(abs(fr-0.25)*bw, 0.05)*step(hs,0.5) + step(abs(fr-0.75)*bw, 0.05)*step(hs,0.5);
+          float tr = step(abs(y-2.55), 0.045);
+          float edge = step(min(fr-0.07, 0.93-fr)*bw, 0.08) + step(y, 0.58) + step(3.18, y);
+          if(hs>0.80){ // kepenk kapali
+            base = vec3(0.16,0.17,0.19)*(0.7+0.4*step(fract(y/0.09),0.5)); skip=1.0;
+          } else if(min(edge+mull+mull2+tr,1.0)>0.5){ base = vec3(0.07,0.075,0.085); skip=1.0; }
+          else {
+            vec3 sc = mix(vec3(1.0,0.78,0.5), vec3(0.72,0.88,1.0), hs2);
+            if(hs>0.70) sc = vec3(1.0,0.42,0.30)*0.9;
+            float shelf = 0.65+0.5*step(fract(y*1.7+hs), 0.12);
+            float ceilg = 0.55+0.9*smoothstep(2.0,3.2,y);
+            float dark = step(0.86, hs2);
+            emit = sc*(0.32+0.25*vnoise(vec2(u*2.5,y*2.5)))*shelf*ceilg*(1.0-0.9*dark);
+            base = vec3(0.02); em = 0.0; skip=1.0; sp = 0.6;
+          }
         }
-        if(y>3.35 && y<4.15 && fr>0.1 && fr<0.9){
-          float pi_ = floor(hash(vec2(cw,1.0))*6.0);
-          vec3 tc = pi_<1.0 ? vec3(1.0,0.12,0.1) : pi_<2.0 ? vec3(0.1,0.6,1.0) : pi_<3.0 ? vec3(1.0,0.75,0.1) : pi_<4.0 ? vec3(0.2,1.0,0.35) : pi_<5.0 ? vec3(0.95,0.2,0.8) : vec3(1.0,1.0,0.9);
-          emit = tc*0.9; base = vec3(0.02);
+        if(y>3.35 && y<4.4 && fr>0.05 && fr<0.95){ // tabela
+          float pi_ = floor(hash(vec2(cwi,1.0))*6.0);
+          vec3 tc = pi_<1.0 ? vec3(0.9,0.1,0.08) : pi_<2.0 ? vec3(0.08,0.45,0.95) : pi_<3.0 ? vec3(1.0,0.7,0.08) : pi_<4.0 ? vec3(0.12,0.85,0.3) : pi_<5.0 ? vec3(0.85,0.15,0.7) : vec3(0.95,0.95,0.85);
+          float gl = u*2.6; float lt = step(0.28, hash(vec2(floor(gl), cwi)))*step(fract(gl), 0.66)*step(abs(y-3.88), 0.27);
+          base = vec3(0.025); emit = tc*(0.18+0.95*lt)*step(hs,0.9); skip=1.0;
         }
-      } else if(f.x>0.22 && f.x<0.78 && f.y>0.25 && f.y<0.75){
-        float lit = step(h1, 0.25+p1*0.6);
-        vec3 wc = mix(vec3(1.0,0.72,0.38), vec3(0.62,0.82,1.0), h2);
-        emit = wc*lit*(0.55+0.6*h2)*vec3(1.0,0.9,0.75);
-        base = mix(vec3(0.015,0.02,0.03), color*0.3, 0.3)*(1.0+flash*6.0);
-        sp = 0.5;
+        if(fr<0.07 || fr>0.93){ base = wall*0.55; }
+      } else {
+        float yy = street ? y-gf : y-1.0;
+        if(house) yy = y-0.35;
+        if(yy>0.0 || !street){
+          float fi = floor(yy/fh); float fy = fract(yy/fh);
+          float ci = floor(u/cw);  float fx = fract(u/cw);
+          if(yy<0.0){ fi=-1.0; fy=0.5; }
+          if(fy<0.08 && yy>0.0) base = wall*1.45;                       // kat plagi
+          float pc = fract(u/(cw*3.0));
+          if(st4>0.45 && (pc<0.05||pc>0.97)) base = wall*1.3;           // pilastr
+          if(house && y<0.35) base = wall*0.5;
+          bool doorc = house && ci==floor(1.0+3.0*hash(vec2(p1,1.0))) && fi<0.5;
+          if(fy>0.13 && fy<0.19 && fx>0.15 && fx<0.85 && !doorc) base = wall*1.55; // denizlik
+          if(fy>0.86 && fy<0.91 && fx>0.17 && fx<0.83) base = wall*0.85;          // lento
+          bool inW = fx>0.2 && fx<0.8 && fy>0.19 && fy<0.86 && yy>0.0;
+          if(doorc){ inW = fx>0.2 && fx<0.8 && yy<2.3; }
+          if(inW){
+            float ex = min(fx-0.2, 0.8-fx)*cw; float ey = min(fy-0.19, 0.86-fy)*fh;
+            float ef = min(ex, ey);
+            float mullion = step(abs(fx-0.5)*cw, 0.045);
+            float transom = step(abs(fy-0.60)*fh, 0.04);
+            if(ef<0.08 || ((mullion+transom)>0.5 && !doorc)){ base = vec3(0.34,0.34,0.36)*(0.7+0.5*hash(vec2(ci,fi))); skip=1.0; sp=0.7; }
+            else {
+              float h1 = hash(vec2(ci,fi)+p1*37.0); float h2 = hash(vec2(ci*1.7,fi*2.3)+p1*11.0+5.0); float h3 = hash(vec2(ci*2.9,fi*1.3)+p1*3.0);
+              float lit = step(h1, 0.16+0.50*fract(p1*3.3));
+              vec3 wc = mix(vec3(1.0,0.70,0.36), vec3(0.62,0.82,1.0), step(0.78,h2));
+              float grad = 0.65+0.7*smoothstep(0.2,0.85,fy);
+              float cur = step(0.55,h3)*step(min(fx-0.2,0.8-fx), 0.11);       // perde
+              float blind = step(h3,0.14)*(0.35+0.65*step(fract(fy*26.0),0.55));
+              vec3 curc = mix(vec3(0.9,0.45,0.25), vec3(0.4,0.55,0.8), h2)*0.55;
+              vec3 inter = wc*grad*(1.0-cur)+curc*cur*0.8;
+              inter *= (blind>0.0 ? blind : 1.0);
+              if(h2>0.94) inter = vec3(0.35,0.5,1.0)*(0.5+0.5*sin(tm*9.0+h1*30.0))*0.9; // TV
+              emit = inter*lit*(0.5+0.55*h2)*vec3(1.0,0.93,0.8);
+              float inner = smoothstep(0.0, 0.25, ef);
+              emit *= (0.55+0.45*inner);
+              base = mix(vec3(0.012,0.018,0.028), wall*0.25, 0.25)*(1.0+flash*6.0)*(0.6+0.4*inner); skip=1.0; sp = 0.6;
+              if(doorc){ base = vec3(0.10,0.07,0.05); emit = vec3(0.0); }
+            }
+          }
+        }
       }
     }
   } else if(mat==13){ // tarla: islak sira cizgileri

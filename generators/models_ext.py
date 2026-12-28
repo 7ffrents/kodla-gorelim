@@ -206,9 +206,9 @@ class PeopleLib:
     def draw(self, k, M, t, anim="run", rate=1.0):
         rc = self.rcs[k]
         if PEOPLE_SPEC[k]["model"] == "Michelle":
-            self.rt[k].apply("run" if anim == "run" else "walk", (t * rate) % 0.7 if anim == "run" else t * rate)
+            self.rt[k].apply(anim, (t * rate) % 0.7 if anim == "run" else t * rate)
         else:
-            nm = {"run": "Run", "walk": "Walk"}[anim] if PEOPLE_SPEC[k]["model"] == "Soldier" else anim
+            nm = {"run": "Run", "walk": "Walk", "idle": "Idle"}[anim] if PEOPLE_SPEC[k]["model"] == "Soldier" else anim
             rc.pose_anim(nm, t * rate)
         v, n, uv = rc.skin()
         self.eng.update_mesh("pp%d" % k, 0, v, n, uv)

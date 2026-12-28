@@ -473,6 +473,7 @@ class Scene:
         eng = self.eng; wd = self.world; wd.t = t
         eye = cam[0]
         cam_s = -eye[2]
+        wd.cam_s = cam_s; wd.people = self.ensure_men()
         eng.draw_mesh("dome", T(eye[0], eye[1], eye[2]), mat=10, cull=False, ccw=True, fm=1.0, fk=0.0)
         hi = abs(eye[1]) > 60
         if not refl:

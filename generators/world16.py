@@ -50,7 +50,7 @@ SIGNS = [("MARKET", "#ffffff", "#c8102e"), ("BAKKAL", "#ffe9a8", "#1d4e89"), ("E
          ("SÜPERMARKET", "#ffffff", "#e8590c"), ("FIRIN", "#2b1a05", "#f2b134"), ("KAFE", "#ffffff", "#5b2a86"),
          ("GIDA", "#ffffff", "#0b7285"), ("OTO", "#ffffff", "#343a40")]
 
-FACADE = ["#3a3d44", "#4a403a", "#3b4552", "#51473e", "#30363c", "#463a45", "#2f4540"]
+FACADE = ["#9a8f7e", "#9a7a68", "#8b9096", "#aa9878", "#7d8a8f", "#957a74", "#8c9a86", "#6f7684", "#b3a58b", "#83604e"]
 CARCOL = ["#8d1c1c", "#1d3f6e", "#c9c9c9", "#202225", "#5b5f66", "#7a5c1e", "#236b3a", "#d8d3c4"]
 
 
@@ -144,13 +144,7 @@ class World:
                 col = FACADE[rng.randint(len(FACADE))]
                 p1 = rng.rand()
                 cx = sd * (11.9 + dpt / 2); cs = s + w / 2
-                objs.append(box(cx, h / 2, cs, dpt, h, w, col, mat=12, p1=p1))
-                # cati ekipmani / anten
-                if rng.rand() < 0.7:
-                    objs.append(box(cx + rng.uniform(-3, 3), h + 1.2, cs + rng.uniform(-3, 3), rng.uniform(3, 6), 2.4, rng.uniform(3, 6), "#25282c"))
-                if h > 32:
-                    objs.append(cyl(cx, h + 6, cs, 0.35, 12, "#25282c"))
-                    objs.append(sph(cx, h + 12.2, cs, 0.7, 0.7, 0.7, "#ff1a1a", emissive=1.0, kind='beacon'))
+                self._building(objs, rng, sd, cx, cs, dpt, w, h, col, p1)
                 # tente
                 if rng.rand() < 0.6:
                     ac = ["#7a1f1f", "#1f3f7a", "#1f6b3f", "#6b5a1f", "#4a1f6b"][rng.randint(5)]
@@ -165,6 +159,67 @@ class World:
         for _ in range(rng.randint(0, 3)):
             sd = rng.choice([1, -1]); ss = s0 + rng.uniform(5, 95)
             objs.append(("ped", sd * rng.uniform(8.2, 10.8), ss, rng.randint(4)))
+
+
+    def _building(self, objs, rng, sd, cx, cs, dpt, w, h, col, p1):
+        """Detayli bina: ana kutle, geri cekilmeli ust katlar, korniş, parapet, balkon, pilastr, klima, cati ekipmani."""
+        fx = sd * 11.9                      # sokak cephesi x
+        gf = 4.6
+        tiers = h > 30
+        h1 = h * 0.62 if tiers else h
+        objs.append(box(cx, h1 / 2, cs, dpt, h1, w, col, mat=12, p1=p1))
+        top_cx, top_dpt, top_w, top_cs = cx, dpt, w, cs
+        if tiers:
+            top_dpt = dpt * 0.72; top_w = w * 0.74
+            top_cx = fx + sd * (top_dpt / 2 + 1.2)
+            top_cs = cs + rng.uniform(-1.0, 1.0)
+            objs.append(box(top_cx, (h1 + h) / 2, top_cs, top_dpt, h - h1, top_w, col, mat=12, p1=(p1 + 0.37) % 1.0))
+            # alt tepenin teras parapeti
+            for (px, ps, sx, sz) in ((cx, cs + w / 2 - 0.2, dpt, 0.4), (cx, cs - w / 2 + 0.2, dpt, 0.4), (fx + sd * 0.2, cs, 0.4, w), (cx + sd * (dpt / 2 - 0.2), cs, 0.4, w)):
+                objs.append(box(px, h1 + 0.5, ps, sx, 1.0, sz, "#2b2e33"))
+        # korniş + parapet (cati)
+        light = "#7b7a74"
+        objs.append(box(top_cx, h + 0.22, top_cs, top_dpt + 0.7, 0.45, top_w + 0.7, light))
+        for (px, ps, sx, sz) in ((top_cx, top_cs + top_w / 2, top_dpt + 0.4, 0.3), (top_cx, top_cs - top_w / 2, top_dpt + 0.4, 0.3),
+                                 (top_cx - sd * top_dpt / 2, top_cs, 0.3, top_w), (top_cx + sd * top_dpt / 2, top_cs, 0.3, top_w)):
+            objs.append(box(px, h + 0.85, ps, sx, 0.85, sz, "#3a3c40"))
+        # zemin kat ustu cikinti (tente plagi)
+        objs.append(box(fx - sd * 0.25, gf + 0.12, cs, 0.7, 0.28, w + 0.5, "#6e6c66", det=1))
+        # sokak cephesi pilastrlari
+        npil = max(2, int(w // 6.5))
+        for k in range(npil + 1):
+            ps = cs - w / 2 + 0.25 + k * (w - 0.5) / npil
+            hh = min(h1, 60.0)
+            objs.append(box(fx - sd * 0.17, gf + (hh - gf) / 2, ps, 0.38, hh - gf, 0.5, "#6a6962", det=1))
+        # balkonlar (orta boy binalar)
+        if h < 40 and p1 > 0.5:
+            nfl = int((min(h, 24) - gf) // 3.5)
+            for fl in range(1, nfl + 1, 1 if p1 > 0.75 else 2):
+                by = gf + fl * 3.5 - 0.05
+                objs.append(box(fx - sd * 0.65, by, cs, 1.3, 0.14, w * 0.86, "#5d5c58", det=1))
+                objs.append(box(fx - sd * 1.25, by + 0.5, cs, 0.08, 0.9, w * 0.86, "#1d1f23", det=1))
+                objs.append(box(fx - sd * 1.25, by + 0.97, cs, 0.12, 0.07, w * 0.86, "#8a8a86", det=1))
+        # klima unitesi
+        for _ in range(rng.randint(2, 7)):
+            ay = gf + 1.0 + rng.randint(0, max(1, int((min(h, 28) - gf) // 3.4))) * 3.4 + rng.uniform(0, 0.4)
+            ps = cs + rng.uniform(-w * 0.4, w * 0.4)
+            objs.append(box(fx - sd * 0.38, ay, ps, 0.7, 0.5, 0.9, "#b9bbbd", det=1))
+            objs.append(box(fx - sd * 0.74, ay, ps, 0.02, 0.35, 0.7, "#2a2c30", det=1))
+        # cati ekipmani
+        if rng.rand() < 0.8:
+            objs.append(box(top_cx + rng.uniform(-2, 2), h + 1.6, top_cs + rng.uniform(-3, 3), rng.uniform(2.5, 4.5), 2.2, rng.uniform(2.5, 4.5), "#4a4d52", det=1))
+        if rng.rand() < 0.7:
+            tx = top_cx + rng.uniform(-top_dpt * 0.3, top_dpt * 0.3); ts = top_cs + rng.uniform(-top_w * 0.3, top_w * 0.3)
+            objs.append(cyl(tx, h + 1.8, ts, 2.0, 2.6, "#3a3e44", det=1))
+            for dxx, dzz in ((-0.7, -0.7), (0.7, 0.7)):
+                objs.append(box(tx + dxx, h + 0.6, ts + dzz, 0.12, 1.2, 0.12, "#25282c", det=1))
+        for k in range(rng.randint(1, 4)):
+            ax = top_cx + rng.uniform(-top_dpt * 0.4, top_dpt * 0.4); asd = top_cs + rng.uniform(-top_w * 0.4, top_w * 0.4)
+            objs.append(cyl(ax, h + 2.4, asd, 0.08, 3.6, "#2a2c30", det=1))
+            objs.append(box(ax, h + 3.4, asd, 1.4, 0.05, 0.05, "#2a2c30", det=1))
+        if h > 32:
+            objs.append(cyl(top_cx, h + 7, top_cs, 0.35, 12, "#25282c", det=1))
+            objs.append(sph(top_cx, h + 13.2, top_cs, 0.7, 0.7, 0.7, "#ff1a1a", emissive=1.0, kind='beacon'))
 
     def _market(self, objs, lamps):
         s0, s1 = SM - 22.0, SM + 28.0; w = s1 - s0; cs = (s0 + s1) / 2
@@ -209,12 +264,12 @@ class World:
         if r < 0.22:
             sd = rng.choice([1, -1]); hx = sd * rng.uniform(35, 120); ss = s0 + rng.uniform(20, 100)
             col = ["#7a6a5a", "#8a8378", "#6a5a52"][rng.randint(3)]
-            objs.append(box(hx, 2.8, ss, 10, 5.6, 8, col, mat=12, p1=0.2))
+            objs.append(box(hx, 2.8, ss, 10, 5.6, 8, col, mat=17, p1=0.2))
             objs.append(("roof", hx, 5.6, ss, 10.6, 8.6))
             objs.append(box(hx - sd * 5.06, 2.0, ss, 0.1, 1.1, 1.5, "#ffc66b", emissive=1.0))
             objs.append(box(hx - sd * 5.06, 2.0, ss + 2.6, 0.1, 1.1, 1.5, "#ffc66b", emissive=0.9))
             objs.append(cyl(hx - sd * 13, 4.5, ss + 6, 4.2, 9.0, "#6b6f73"))
-            objs.append(box(hx - sd * 14, 4.0, ss - 7, 12, 8, 14, "#5a2a22", mat=12, p1=0.0))
+            objs.append(box(hx - sd * 14, 4.0, ss - 7, 12, 8, 14, "#5a2a22", mat=17, p1=0.1))
             lamps_pos = (hx - sd * 8.0, 4.2, ss - 3.0)
             objs.append(cyl(lamps_pos[0], 2.2, lamps_pos[2] * 0 + ss - 3.0, 0.14, 4.4, "#2a2a2a"))
             objs.append(sph(lamps_pos[0], 4.5, ss - 3.0, 0.5, 0.3, 0.5, "#ffe0a0", emissive=1.0))
@@ -277,9 +332,16 @@ class World:
                     e.draw_mesh("sign%d" % idx, M, emissive=0.85, spec=0.0)
             elif k == "ped":
                 _, x, ss, v = o
-                t = self.t
-                x2 = x + 0.0
-                for q in self.ped_items(T(x2, 0, -ss) @ Ry(v * 1.57), ["#2a4a7a", "#7a2a2a", "#3a6a3a", "#6a6a2a"][v], ["#222831", "#7a1f1f", "#1f3f7a", "#1f6b3f"][v], t):
+                PL = getattr(self, "people", None)
+                if PL is not None:
+                    if abs(ss - getattr(self, "cam_s", ss)) > 90: continue
+                    M = T(x, 0, -ss) @ Ry(v * 1.57 + 0.4)
+                    PL.draw(v % 4, M, self.t + v * 0.37, anim="idle", rate=1.0)
+                    um = ["#222831", "#7a1f1f", "#1f3f7a", "#1f6b3f"][v]
+                    e.draw("sphere", M @ T(0, 2.25, 0) @ S(1.0, 0.28, 1.0), um)
+                    e.draw("cyl", M @ T(0, 1.95, 0) @ S(0.03, 0.7, 0.03), "#111111")
+                    continue
+                for q in self.ped_items(T(x, 0, -ss) @ Ry(v * 1.57), ["#2a4a7a", "#7a2a2a", "#3a6a3a", "#6a6a2a"][v], ["#222831", "#7a1f1f", "#1f3f7a", "#1f6b3f"][v], self.t):
                     e.draw(q[0], q[1], q[2], **q[3])
             elif k == "roof":
                 _, hx, hy, ss, w, l = o
@@ -287,6 +349,9 @@ class World:
                 e.draw("box", T(hx, hy + a * 0.5, -ss) @ Rz(math.pi / 4) @ S(a * 0.9, a * 0.9, l), "#3a2a26")
             else:
                 shape, M, col, kw = o
+                if "det" in kw:
+                    if e.reflecting or abs(-M[2, 3] - getattr(self, "cam_s", -M[2, 3])) > 85: continue
+                    kw = {k2: v2 for k2, v2 in kw.items() if k2 != "det"}
                 if e.reflecting and kw.get("mat") in (9, 13, 14, 16): continue
                 kw = dict(kw); kw.pop("kind", None)
                 e.draw(shape, M, col, **kw)
