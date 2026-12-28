@@ -300,3 +300,10 @@
 - Muhammed: "araba modelleri cok kotu, githubdan HEM araba hem insan modeli indir". Primitif car_items/Man yerine generators/models_ext.py: Ferrari 458 (three.js ferrari.glb), CarConcept ve CesiumMilkTruck (Khronos), insanlar Xbot x2, Soldier, Michelle (Mixamo, kosu animasyonu Xbot'tan Michelle'e retarget). Modeller depoda YOK, calisma aninda indirilir (/tmp/models). Plaka/logo parcalari atilir.
 - Crash arabasi 62 m -> 42 m yakina alindi (Ferrari, kirmizi). Yeni render /tmp/dc2. Video HENUZ YUKLENMEDI; Muhammed "yukle" demeden yukleme.
 - Kredi (yuklenirse aciklamaya, < > yok): Ferrari 458 modeli three.js ornekleri, karakterler Mixamo, CarConcept/Milk Truck/Khronos glTF Sample Assets, Cesium.
+
+## 2026-12-28 (tur)
+- Üretim DURDURULDU (CLAUDE.md adım 3, Muhammed 12-27): yeni video üretilmedi, queue'ya bir şey konmadı; eski "Bölüm 42 / Uzun 24" notları geçersiz.
+- Kilit kontrolü: uploaded.json'da fark yok (yalnız bilinen ilk video private->public). Thunderbolt (j-2B9Av1_cc) requested=actual=public.
+- Stats (01:42Z): 12 abone (gerçek abone doğrulanmadı), toplam 41.781 izlenme, 67 video; Bölüm 41 (hastane) 778, Bölüm 40 (kantin) 1.051; Thunderbolt 1003T (119 sn dikey) ilk ~6 saatte 114 izlenme; yatay Uzun Bölüm 21-23 hâlâ 2-5 izlenme.
+- Yorum: yeni gerçek izleyici yorumu yok (en son 12-24 @Frdji sahibin kendi hesabı), cevap yazılmadı.
+- Bekleyen: hortum dashcam videosu (/tmp/dc2 render, YUKLENMEDI; Muhammed "yukle" demeden yükleme). Sonraki fikir: Muhammed yeni senaryo/model/TTS'i onaylayana kadar yalnız stats+yorum turu.
