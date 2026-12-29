@@ -308,3 +308,10 @@
 - Yorum: yeni gerçek izleyici yorumu yok (en son 12-24 @Frdji sahibin kendi hesabı), cevap yazılmadı.
 - Bekleyen: hortum dashcam videosu (/tmp/dc2 render, YUKLENMEDI; Muhammed "yukle" demeden yükleme). Sonraki fikir: Muhammed yeni senaryo/model/TTS'i onaylayana kadar yalnız stats+yorum turu.
 - 2026-12-28 (Muhammed): "evlerin/binalarin modelleri cok kotu" -> bina cephe shader'i yenilendi (engine_night mat 12/17: pencere cerceve/denizlik/lento, tugla, leke, vitrin+tabela, kepenk), world16._building (gerceksi kutle, geri cekilmeli ust katlar, kornis, parapet, balkon, pilastr, klima, cati ekipmani; detaylar 85 m otesi/yansimada atlanir), ciftlik evleri mat 17, kaldirim yayalari gercek insan modeli (idle). Yeni render /tmp/dc3 (v3). HENUZ YUKLENMEDI.
+
+## 2026-12-29 (tur)
+- Üretim DURDURULDU (CLAUDE.md adım 3, Muhammed 12-27): yeni video üretilmedi, queue'ya bir şey konmadı; eski "Bölüm 42 / Uzun 24" notları geçersiz.
+- Kilit kontrolü: uploaded.json'da fark yok (yalnız bilinen ilk video private->public). Thunderbolt (j-2B9Av1_cc) requested=actual=public.
+- Stats (01:42Z): 12 abone (gerçek abone doğrulanmadı), toplam 42.854 izlenme (dün 41.781 → +1.073), 67 video.
+- Yorum: tek yeni yorum Thunderbolt altında @Frdji (sahibin kendi hesabı, 12-28 15:41Z); gerçek izleyici yorumu yok, cevap yazılmadı.
+- Bekleyen: hortum dashcam videosu (/tmp/dc3 v3, YUKLENMEDI; Muhammed "yukle" demeden yükleme). Sonraki fikir: Muhammed yeni senaryo/model/TTS'i onaylayana kadar yalnız stats+yorum turu.
