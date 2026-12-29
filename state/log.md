@@ -315,3 +315,6 @@
 - Stats (01:42Z): 12 abone (gerçek abone doğrulanmadı), toplam 42.854 izlenme (dün 41.781 → +1.073), 67 video.
 - Yorum: tek yeni yorum Thunderbolt altında @Frdji (sahibin kendi hesabı, 12-28 15:41Z); gerçek izleyici yorumu yok, cevap yazılmadı.
 - Bekleyen: hortum dashcam videosu (/tmp/dc3 v3, YUKLENMEDI; Muhammed "yukle" demeden yükleme). Sonraki fikir: Muhammed yeni senaryo/model/TTS'i onaylayana kadar yalnız stats+yorum turu.
+
+## 2026-12-29 (devam)
+- Muhammed: dashcam yüklenmesin; Thunderbolt tasarımlı yeni videolar yüklensin. Üretim yeniden başladı. İlk video: paratoner (generators/paratoner_video.py, paratoner_units.py). Fikir sırada: yıldırım evleri yakıyor -> paratoner zinciri.

@@ -5,7 +5,7 @@ Bu repo, YouTube kanalı **Kodla Görelim** (@kodlagorelim) için Claude'un yür
 ## Her turun başında
 1. `state/log.md`, `state/uploaded.json` ve `state/stats.json` dosyalarını oku (yoksa ilk turdur).
 2. Son durumu değerlendir: hangi video ne kadar izlendi, abone sayısı nasıl değişti.
-3. DURDURULDU (2026-12-27, Muhammed: "hep aynı, kimse beğenmiyor"): Muhammed yeni senaryoyu ve modelleri onaylayana kadar YENİ VİDEO ÜRETME, queue'ya video koyma. Yalnızca stats ve yorumları kontrol et, log'a yaz. Eski "SONRAKİ TUR: Bölüm 42 / Uzun 24" notları GEÇERSİZDİR.
+3. YENİDEN BAŞLADI (2026-12-29, Muhammed: "Önü yükleme. Ama yeni videolarda yükle. Aynı thunderbolt videosu gibi videolar yükle ve o tasarımı kullan"): Thunderbolt 1003T videosunun tasarımıyla (aydınlık 3B köy, hero karakter, ikinci tekil zincirleme anlatım, altta küçük kelime kelime altyazı, üst bar yok, Chatterbox sesi) YENİ "nasıl icat edersin" videoları üret ve onay beklemeden herkese açık yükle; yüklemeden sonra Muhammed'e kısa, komik, emojili link ver. Hortum dashcam videosu (v3) YÜKLENMEYECEK. Şablon yasakları (aşağıdaki Muhammed bölümü) geçerli: üşengeçlik, okul/öğrenci, otorite azarı, "ip bağla->devrilir" zinciri yok. Şablon kodu: generators/thunderbolt_video.py (+ paratoner_video.py örnek).
 4. `state/log.md` dosyasına kısa bir giriş ekle: tarih, ne yapıldı, ne öğrenildi, bir sonraki fikir.
 
 ## Yorumlar

@@ -48,13 +48,14 @@ def trim(x, sr):
     return x[s0:s1]
 
 
-def build_plan():
+def build_plan(units=None, thb=None):
     plan = []; t = 0.0
-    for i, (key, tts, cap) in enumerate(UNITS):
+    units = units or UNITS; thb = thb or THB
+    for i, (key, tts, cap) in enumerate(units):
         if tts is None:
             dur = SYNTH_DUR.get(key, 3.0); wav = None
         else:
-            fs = glob.glob(f"{THB}/u*_{key}.wav")
+            fs = glob.glob(f"{thb}/u*_{key}.wav")
             if not fs:
                 if not os.environ.get("ALLOW_MISSING"): raise SystemExit(f"ses yok: {key}")
                 dur, wav = 3.0, None
@@ -755,16 +756,19 @@ def make_engine(half=False):
     return E
 
 
-def render_frame(E, plan, t, total):
+def render_frame(E, plan, t, total, fns=None):
+    fns = fns or UNIT_FN
     p = unit_at(plan, t); tl = t - p["t0"]
     d = p["dur"] + GAP
     S = Sc_(); S.E = E; S.tl = max(0.0, tl); S.d = d; S.u = cl(S.tl / max(d, 1e-3)); S.pose = True; S.cam_ = None
-    UNIT_FN[p["key"]](S)
+    fns[p["key"]](S)
     eye, tgt, fov, bg = S.cam_
     S.pose = False
-    E.shadow_begin(S.ctr, S.ext); UNIT_FN[p["key"]](S)
-    E.begin(eye, tgt, fov, bg); UNIT_FN[p["key"]](S)
+    E.shadow_begin(S.ctr, S.ext); fns[p["key"]](S)
+    E.begin(eye, tgt, fov, bg); fns[p["key"]](S)
     img = post(E.end())
+    fl = getattr(S, "flash", 0.0)
+    if fl > 0.01: img = np.clip(img.astype(np.float32) * (1 + 0.55 * fl) + 70 * fl, 0, 255).astype(np.uint8)
     if tl < p["dur"] and tl >= 0: img = caption(img, p, tl)
     return img
 
