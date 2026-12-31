@@ -60,7 +60,7 @@ def build_plan(units=None, thb=None):
                 if not os.environ.get("ALLOW_MISSING"): raise SystemExit(f"ses yok: {key}")
                 dur, wav = 3.0, None
             else:
-                x, sr = read_wav(sorted(fs)[0]); x = trim(x, sr); dur = len(x) / sr; wav = x
+                x, sr = read_wav(sorted(fs)[0]); x = x if os.path.exists(f"{thb}/edges.json") else trim(x, sr); dur = len(x) / sr; wav = x
         plan.append(dict(i=i, key=key, cap=cap, t0=t, dur=dur, wav=wav))
         t += dur + GAP
     total = t + 1.6
@@ -736,6 +736,7 @@ def caption(img, p, tl):
     words = p["cap"].split()
     wts = np.array([len(w) + 2.0 for w in words]); wts /= wts.sum()
     edges = np.concatenate([[0], np.cumsum(wts)]) * p["dur"]
+    if p.get("edges") is not None: edges = np.array(list(p["edges"]) + [p["dur"]]); edges[0] = 0
     cur = min(len(words) - 1, max(0, int(np.searchsorted(edges, tl, side="right") - 1)))
     c0 = (cur // 3) * 3; chunk = words[c0:c0 + 3]
     im = Image.fromarray(img); dr = ImageDraw.Draw(im)
@@ -759,7 +760,7 @@ def make_engine(half=False):
 def render_frame(E, plan, t, total, fns=None):
     fns = fns or UNIT_FN
     p = unit_at(plan, t); tl = t - p["t0"]
-    d = p["dur"] + GAP
+    d = p["dur"] + GAP + p.get("hold", 0.0)
     S = Sc_(); S.E = E; S.tl = max(0.0, tl); S.d = d; S.u = cl(S.tl / max(d, 1e-3)); S.pose = True; S.cam_ = None
     fns[p["key"]](S)
     eye, tgt, fov, bg = S.cam_

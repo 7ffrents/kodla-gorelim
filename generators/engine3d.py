@@ -122,6 +122,10 @@ uniform vec3 key; uniform vec3 fill; uniform sampler2D sm; uniform float shadowO
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+float hash3(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453); }
+float vnoise3(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float shadow(vec3 n){
   vec3 pc = vL.xyz/vL.w*0.5+0.5;
   if(pc.x<0.0||pc.x>1.0||pc.y<0.0||pc.y>1.0||pc.z>1.0) return 1.0;
@@ -168,6 +172,20 @@ void main(){
     float r = fract(vO.z*15.0);
     base = color*(0.78+0.28*smoothstep(0.0,0.18,r)*smoothstep(0.0,0.1,1.0-r))*(0.92+0.1*vnoise(vW.xz*6.0));
   }
+  else if(mat==22){ // ahsap (nesne uzayi, damar x boyunca)
+    float g = vnoise(vec2(vO.x*3.0, vO.y*38.0+vO.z*31.0)); float g2 = vnoise(vec2(vO.x*1.1+7.0, (vO.y+vO.z)*9.0));
+    base = color*(0.66+0.34*g+0.22*g2);
+  } else if(mat==24){ // toprak yol
+    base = color*(0.74+0.30*vnoise(vW.xz*3.1)+0.18*vnoise(vW.xz*17.0));
+  } else if(mat==25){ // yaprak obegi
+    float q = vnoise3(vO*7.0)*0.45+vnoise3(vO*19.0)*0.35+vnoise3(vO*41.0)*0.2;
+    n = normalize(n + 1.1*(vec3(vnoise3(vO*17.0),vnoise3(vO*17.0+31.0),vnoise3(vO*17.0+67.0))-0.5) + 0.5*(vec3(vnoise3(vO*43.0),vnoise3(vO*43.0+31.0),vnoise3(vO*43.0+67.0))-0.5));
+    base = color*(0.35+1.25*q); sp = 0.03;
+  } else if(mat==26){ // dunya
+    float q = vnoise3(vO*6.0)*0.55+vnoise3(vO*13.0)*0.3+vnoise3(vO*29.0)*0.15;
+    base = mix(vec3(0.02,0.13,0.42), mix(vec3(0.10,0.32,0.07),vec3(0.42,0.33,0.16),smoothstep(0.60,0.75,q)), smoothstep(0.52,0.545,q));
+    float cw = vnoise3(vO*vec3(8.0,14.0,8.0)+5.0)*0.6+vnoise3(vO*27.0)*0.4; base = mix(base, vec3(0.95), smoothstep(0.55,0.75,cw));
+  }
   float sh = mix(1.0, shadow(n), shadowOn);
   float k = max(dot(n, normalize(key)),0.0)*sh;
   float f = max(dot(n, normalize(fill)),0.0);
@@ -179,10 +197,24 @@ void main(){
   lit += pow(max(dot(n,hv),0.0), 48.0)*sp*sh*vec3(1.0,0.95,0.85);
   float rim = pow(1.0-max(dot(n,vd),0.0), 3.0);
   lit += rim*0.10*vec3(0.5,0.6,1.0)*(0.4+0.6*up);
+  if(mat==20||mat==21){ // metal: 20 islenmis/parlak, 21 dokum/mat boyali
+    float ro = (mat==20)?0.10:0.45;
+    if(mat==21) n = normalize(n + 0.10*(vec3(vnoise(vO.xy*60.0+vO.z*40.0),vnoise(vO.yz*60.0+vO.x*40.0),vnoise(vO.zx*60.0+vO.y*40.0))-0.5));
+    vec3 r = reflect(-vd, n);
+    vec3 sky = mix(vec3(0.90,0.92,0.95), vec3(0.30,0.42,0.62), smoothstep(0.0,0.9,r.y));
+    vec3 gr = mix(vec3(0.34,0.33,0.30), vec3(0.07,0.07,0.07), smoothstep(0.0,-0.8,r.y));
+    vec3 env = mix(gr, sky, smoothstep(-ro,ro,r.y));
+    float st = smoothstep(0.75-ro*0.5,0.90,dot(r,normalize(vec3(0.5,0.55,0.7)))) + 0.6*smoothstep(0.80-ro*0.5,0.95,dot(r,normalize(vec3(-0.85,0.35,0.4))));
+    env += st*vec3(0.75,0.72,0.66);
+    float refl = (mat==20)?0.85:0.42;
+    lit = base*env*refl*(0.62+0.38*sh)*mix(0.75,1.0,ao) + base*(hemi*ao + k*vec3(0.86,0.78,0.66) + f*vec3(0.24,0.28,0.40))*(1.0-refl*0.75);
+    lit += pow(max(dot(n,hv),0.0), (mat==20)?90.0:26.0)*sp*sh*vec3(1.0,0.95,0.85) + pow(1.0-max(dot(n,vd),0.0),4.0)*0.22*sky;
+  }
   vec3 c = mix(lit, base, emissive);
   float d = length(vW-eye);
   c = mix(c, fogc, clamp((d-fogd)/(fogd*3.0),0.0,0.7));
-  o = vec4(pow(c, vec3(1.0/2.2)), alpha);
+  float a = alpha; if(mat==30) a *= pow(max(dot(n,vd),0.0),1.7);   // yumusak kenarli puf/alev
+  o = vec4(pow(c, vec3(1.0/2.2)), a);
 }
 """
 VS2 = VS.replace("in vec3 in_pos; in vec3 in_norm;", "in vec3 in_pos; in vec3 in_norm; in vec2 in_uv; out vec2 vUV;").replace("vN=normalize(nmat*in_norm);", "vN=normalize(nmat*in_norm); vUV=in_uv;")
@@ -335,9 +367,9 @@ class Engine:
         p["mat"].value = int(mat); p["spec"].value = float(spec)
         if alpha < 1.0:
             self.ctx.enable(moderngl.BLEND)
-        self.ctx.depth_mask = depth_write and alpha >= 1.0
+        self.msaa.depth_mask = depth_write and alpha >= 1.0   # moderngl: maske framebuffer'da (ctx'te etkisiz)
         self.shapes[shape].render()
-        self.ctx.depth_mask = True
+        self.msaa.depth_mask = True
         if alpha < 1.0:
             self.ctx.disable(moderngl.BLEND)
 
