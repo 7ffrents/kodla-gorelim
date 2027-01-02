@@ -263,8 +263,16 @@
       "text": "❤️",
       "publishedAt": "2026-12-31T05:56:23Z",
       "likes": 0,
-      "replies": 0,
-      "replyItems": []
+      "replies": 1,
+      "replyItems": [
+        {
+          "id": "UgwcY-y7ybjpMS5JZWt4AaABAg.Af41_HUDKpaAf6Ctrz_5ad",
+          "author": "@kodlagorelim",
+          "fromOwner": true,
+          "text": "Teşekkürler, çok sevindim! ❤️ Yeni bölümlerde görüşmek üzere.",
+          "publishedAt": "2027-01-01T02:13:48Z"
+        }
+      ]
     }
   ],
   "0h0YQ-dQId4": [],
@@ -393,5 +401,17 @@
       "replyItems": []
     }
   ],
-  "U_rkRMxMvQg": []
+  "U_rkRMxMvQg": [],
+  "diiP_PL-yVg": [
+    {
+      "id": "Ugw0S72-uZtvcOA8Hs14AaABAg",
+      "author": "@kodlagorelim",
+      "fromOwner": true,
+      "text": "Kar küreme pulluğu, yolun üstündeki karı eğik bir levhayla yanlara iterek yolu açar. Sen olsan kardan adama ne takardın? ⛄🎩",
+      "publishedAt": "2027-01-01T02:15:43Z",
+      "likes": 0,
+      "replies": 0,
+      "replyItems": []
+    }
+  ]
 }
